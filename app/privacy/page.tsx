@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <div className="container-x prose-bb text-lg">
           <p>
             This website doesn’t ask you to create an account, and it doesn’t collect payment or booking details. When you
-            book, you’re taken to your artist’s booking provider (Square or GlossGenius). That provider handles your
+            book, you’re taken to your artist’s booking page on GlossGenius. GlossGenius handles your
             appointment, contact details and any payment under its own privacy policy.
           </p>
           <h2 className="mt-10 font-display text-3xl">Analytics</h2>

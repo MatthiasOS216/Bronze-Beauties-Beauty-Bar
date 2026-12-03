@@ -168,6 +168,8 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
 
         <a
           href={p.booking.url}
+          target="_blank"
+          rel="noopener"
           className="btn btn-primary mt-10 w-full text-base sm:w-auto"
           data-event="booking_handoff"
           data-provider={p.slug}
@@ -176,7 +178,7 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         >
           Continue to {p.firstName}’s booking page <ArrowUpRight />
         </a>
-        <p className="mt-3 text-xs text-taupe-300">Opens {platform} booking for {p.name}.</p>
+        <p className="mt-3 text-xs text-taupe-300">Opens {platform} booking for {p.name} in a new tab.</p>
       </div>
 
       <aside className="border-t border-umber pt-8 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0" aria-label="Before you book">

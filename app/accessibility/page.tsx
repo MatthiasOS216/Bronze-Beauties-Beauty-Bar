@@ -20,8 +20,8 @@ export default function AccessibilityPage() {
             descriptive image text, sufficient color contrast and support for reduced-motion settings.
           </p>
           <p>
-            Booking happens on our artists’ booking providers (Square and GlossGenius), which maintain their own accessibility
-            programs.
+            Booking happens on our artists’ booking pages on GlossGenius, which maintains its own accessibility
+            program.
           </p>
           <p>
             If anything on this site is difficult to use, please tell us. Call or text {business.phone.display} or email{' '}

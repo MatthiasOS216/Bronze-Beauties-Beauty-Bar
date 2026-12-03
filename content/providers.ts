@@ -46,8 +46,8 @@ export const providers: Provider[] = [
       'When she’s not in the studio, Samantha is at home with her husband and their five children.',
     ],
     booking: {
-      platform: 'square',
-      url: utm('https://book.squareup.com/appointments/qznx4p3eq8ojug/location/02X0F92GYE8N1/services'),
+      platform: 'glossgenius',
+      url: utm('https://samanthacamel.glossgenius.com/'),
       note: 'Appointments are limited, so book early to secure your spot.',
     },
   },
