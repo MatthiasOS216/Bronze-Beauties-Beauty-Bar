@@ -5,7 +5,8 @@ import { getProvider } from '@/content/providers';
 import { PageHero } from '@/components/sections/PageHero';
 import { FinalCta, SectionHeading, VisitStrip } from '@/components/sections/blocks';
 import { ServiceIndex } from '@/components/sections/ServiceIndex';
-import { BookLink } from '@/components/ui/BookLink';
+import { BookLink, bookingUrl } from '@/components/ui/BookLink';
+import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 
 export const metadata: Metadata = {
   title: 'Beauty Services in Elyria, OH',
@@ -91,15 +92,15 @@ export default function ServicesPage() {
                       })}
                     </td>
                     <td className="py-5 text-right">
-                      <Link
-                        href={`/book?service=${s.slug}`}
+                      <BookingPopupLink
+                        href={bookingUrl({ service: s.slug })}
                         className="text-sm font-semibold text-bronze-700 hover:underline"
                         data-event="book_cta_click"
                         data-cta-location="services_table"
                         data-service={s.slug}
                       >
                         Book <span className="sr-only">{s.name}</span>
-                      </Link>
+                      </BookingPopupLink>
                     </td>
                   </tr>
                 ))}
