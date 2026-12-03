@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { business } from '@/content/business';
-import { mainBookingUrl } from '@/content/providers';
 
 type NavLink = { href: string; label: string };
 
@@ -89,9 +88,9 @@ export function MobileMenu({ nav, services, artists }: { nav: NavLink[]; service
             </div>
           </div>
           <div className="grid gap-3">
-            <a href={mainBookingUrl} target="_blank" rel="noopener" className="btn btn-primary w-full" data-event="book_cta_click" data-cta-location="mobile_menu">
+            <Link href="/book" className="btn btn-primary w-full" data-event="book_cta_click" data-cta-location="mobile_menu">
               Book an appointment
-            </a>
+            </Link>
             <a href={`tel:${business.phone.tel}`} className="btn btn-ghost w-full" data-event="phone_click" data-cta-location="mobile_menu">
               Call {business.phone.display}
             </a>
