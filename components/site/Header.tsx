@@ -4,6 +4,7 @@ import { brand } from '@/content/images';
 import { services } from '@/content/services';
 import { mainBookingUrl, providers } from '@/content/providers';
 import { MobileMenu } from './MobileMenu';
+import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 
 export const primaryNav = [
   { href: '/services', label: 'Services' },
@@ -38,16 +39,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
+          <BookingPopupLink
             href={mainBookingUrl}
-            target="_blank"
-            rel="noopener"
             className="btn btn-primary min-h-11 px-5 text-sm"
             data-event="book_cta_click"
             data-cta-location="header"
           >
             Book now
-          </a>
+          </BookingPopupLink>
           <MobileMenu
             nav={primaryNav}
             services={services.map((s) => ({ href: `/${s.slug}`, label: s.shortName }))}

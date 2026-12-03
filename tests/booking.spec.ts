@@ -53,6 +53,10 @@ test.describe('Booking flow', () => {
     const cta = page.locator('[data-cta-location="header"]');
     await expect(cta).toHaveAttribute('href', /^https:\/\/samanthacamel\.glossgenius\.com\//);
     await expect(cta).toHaveAttribute('target', '_blank');
+    await page.route('https://samanthacamel.glossgenius.com/**', (r) => r.fulfill({ body: 'GlossGenius' }));
+    const [popup] = await Promise.all([page.waitForEvent('popup'), cta.click()]);
+    await popup.waitForURL(/samanthacamel\.glossgenius\.com/);
+    await expect(page).toHaveURL(/\/$/);
   });
 });
 

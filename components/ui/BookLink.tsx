@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { getProvider, mainBookingUrl, providers } from '@/content/providers';
 import { services } from '@/content/services';
 import { ArrowRight } from './icons';
+import { BookingPopupLink } from './BookingPopupLink';
 
 /**
  * Where a Book button sends the client. Every button opens a GlossGenius page directly:
@@ -43,10 +44,8 @@ export function BookLink({
   className?: string;
 }) {
   return (
-    <a
+    <BookingPopupLink
       href={bookingUrl({ service, artist })}
-      target="_blank"
-      rel="noopener"
       className={`btn btn-${variant} ${className}`}
       data-event="book_cta_click"
       data-cta-location={location}
@@ -55,6 +54,6 @@ export function BookLink({
     >
       {children}
       <ArrowRight />
-    </a>
+    </BookingPopupLink>
   );
 }

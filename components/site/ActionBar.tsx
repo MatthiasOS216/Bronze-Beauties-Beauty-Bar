@@ -1,6 +1,7 @@
 import { business } from '@/content/business';
 import { mainBookingUrl } from '@/content/providers';
 import { Calendar, Phone, Pin } from '@/components/ui/icons';
+import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 
 // Persistent mobile conversion bar: Book · Call · Directions.
 export function ActionBar() {
@@ -33,17 +34,15 @@ export function ActionBar() {
           </a>
         </li>
         <li className="p-2">
-          <a
+          <BookingPopupLink
             href={mainBookingUrl}
-            target="_blank"
-            rel="noopener"
             className="flex h-12 items-center justify-center gap-2 rounded-full bg-champagne text-ink"
             data-event="book_cta_click"
             data-cta-location="action_bar"
           >
             <Calendar />
             Book
-          </a>
+          </BookingPopupLink>
         </li>
       </ul>
     </nav>

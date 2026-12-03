@@ -6,6 +6,7 @@ import { getProvider, platformLabel, providers, type Provider } from '@/content/
 import { fromPrice, getService, services, type Service } from '@/content/services';
 import { bookHref } from '@/components/ui/BookLink';
 import { ArrowLeft, ArrowUpRight } from '@/components/ui/icons';
+import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 
 export const metadata: Metadata = {
   title: 'Book an Appointment',
@@ -166,10 +167,8 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
           confirmation straight from {p.firstName}.
         </p>
 
-        <a
+        <BookingPopupLink
           href={p.booking.url}
-          target="_blank"
-          rel="noopener"
           className="btn btn-primary mt-10 w-full text-base sm:w-auto"
           data-event="booking_handoff"
           data-provider={p.slug}
@@ -177,7 +176,7 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
           data-service={service?.slug ?? 'any'}
         >
           Continue to {p.firstName}’s booking page <ArrowUpRight />
-        </a>
+        </BookingPopupLink>
         <p className="mt-3 text-xs text-taupe-300">Opens {platform} booking for {p.name} in a new tab.</p>
       </div>
 
