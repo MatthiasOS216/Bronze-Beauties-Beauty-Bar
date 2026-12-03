@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { business } from '@/content/business';
+import { mainBookingUrl } from '@/content/providers';
 import { Calendar, Phone, Pin } from '@/components/ui/icons';
 
 // Persistent mobile conversion bar: Book · Call · Directions.
@@ -33,15 +33,17 @@ export function ActionBar() {
           </a>
         </li>
         <li className="p-2">
-          <Link
-            href="/book"
+          <a
+            href={mainBookingUrl}
+            target="_blank"
+            rel="noopener"
             className="flex h-12 items-center justify-center gap-2 rounded-full bg-champagne text-ink"
             data-event="book_cta_click"
             data-cta-location="action_bar"
           >
             <Calendar />
             Book
-          </Link>
+          </a>
         </li>
       </ul>
     </nav>

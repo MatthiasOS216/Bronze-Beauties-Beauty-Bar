@@ -99,4 +99,7 @@ export const providers: Provider[] = [
   },
 ];
 
+/** Samantha's GlossGenius page: where a general "Book now" goes. */
+export const mainBookingUrl = providers[0].booking.url;
+
 export const getProvider = (slug: string) => providers.find((p) => p.slug === slug);

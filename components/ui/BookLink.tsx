@@ -1,8 +1,24 @@
-import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { getProvider, mainBookingUrl, providers } from '@/content/providers';
+import { services } from '@/content/services';
 import { ArrowRight } from './icons';
 
-/** Every "Book" CTA routes through /book so the client always lands on the right artist's booking page. */
+/**
+ * Where a Book button sends the client. Every button opens a GlossGenius page directly:
+ * a named artist goes to her page, a service Samantha offers goes to Samantha, and a
+ * service only another artist offers (nails, waxing) goes to that artist.
+ */
+export function bookingUrl(opts: { service?: string; artist?: string } = {}) {
+  const service = opts.service ? services.find((s) => s.slug === opts.service) : undefined;
+  const artist = opts.artist ? getProvider(opts.artist) : undefined;
+  if (artist && (!service || service.providers.includes(artist.slug))) return artist.booking.url;
+  if (service && !service.providers.includes(providers[0].slug)) {
+    return getProvider(service.providers[0])?.booking.url ?? mainBookingUrl;
+  }
+  return mainBookingUrl;
+}
+
+/** The on-site artist picker at /book (still reachable directly). */
 export function bookHref(opts: { service?: string; artist?: string } = {}) {
   const q = new URLSearchParams();
   if (opts.service) q.set('service', opts.service);
@@ -27,8 +43,10 @@ export function BookLink({
   className?: string;
 }) {
   return (
-    <Link
-      href={bookHref({ service, artist })}
+    <a
+      href={bookingUrl({ service, artist })}
+      target="_blank"
+      rel="noopener"
       className={`btn btn-${variant} ${className}`}
       data-event="book_cta_click"
       data-cta-location={location}
@@ -37,6 +55,6 @@ export function BookLink({
     >
       {children}
       <ArrowRight />
-    </Link>
+    </a>
   );
 }

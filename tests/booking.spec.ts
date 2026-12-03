@@ -33,13 +33,26 @@ test.describe('Booking flow', () => {
     await expect(page.getByRole('link', { name: /Continue to Jennifer/ })).toBeVisible();
   });
 
-  test('every service page Book CTA reaches a provider', async ({ page }) => {
+  test('every service page Book CTA opens a GlossGenius booking page in a new tab', async ({ page }) => {
+    const expectedHost: Record<string, string> = {
+      nails: 'jenniferwiseman1.glossgenius.com',
+      waxing: 'jazzminevillegas.glossgenius.com',
+    };
     for (const slug of serviceSlugs) {
       await page.goto(`/${slug}`);
-      await page.locator('[data-cta-location="service_hero"]').click();
-      await expect(page).toHaveURL(new RegExp(`/book\\?service=${slug}`));
-      await expect(page.locator('h1')).toBeVisible();
+      const cta = page.locator('[data-cta-location="service_hero"]');
+      await expect(cta).toHaveAttribute('target', '_blank');
+      const href = await cta.getAttribute('href');
+      expect(new URL(href!).host).toBe(expectedHost[slug] ?? 'samanthacamel.glossgenius.com');
     }
+  });
+
+  test('header Book now goes straight to Samantha’s GlossGenius', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Header button is checked on desktop.');
+    await page.goto('/');
+    const cta = page.locator('[data-cta-location="header"]');
+    await expect(cta).toHaveAttribute('href', /^https:\/\/samanthacamel\.glossgenius\.com\//);
+    await expect(cta).toHaveAttribute('target', '_blank');
   });
 });
 

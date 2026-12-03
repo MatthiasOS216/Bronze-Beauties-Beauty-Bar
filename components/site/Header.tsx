@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { brand } from '@/content/images';
 import { services } from '@/content/services';
-import { providers } from '@/content/providers';
+import { mainBookingUrl, providers } from '@/content/providers';
 import { MobileMenu } from './MobileMenu';
 
 export const primaryNav = [
@@ -38,14 +38,16 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/book"
+          <a
+            href={mainBookingUrl}
+            target="_blank"
+            rel="noopener"
             className="btn btn-primary min-h-11 px-5 text-sm"
             data-event="book_cta_click"
             data-cta-location="header"
           >
             Book now
-          </Link>
+          </a>
           <MobileMenu
             nav={primaryNav}
             services={services.map((s) => ({ href: `/${s.slug}`, label: s.shortName }))}
