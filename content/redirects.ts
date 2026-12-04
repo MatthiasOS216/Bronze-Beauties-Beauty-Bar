@@ -7,6 +7,8 @@ export const legacyRedirects: LegacyRedirect[] = [
   { source: '/facials-waxing', destination: '/facials' },
   { source: '/samantha-camel', destination: '/artists/samantha-camel' },
   { source: '/jazzmine', destination: '/artists/jazzmine-villegas' },
+  { source: '/alanna', destination: '/artists/alanna-williams' },
+  { source: '/shaneece', destination: '/artists/shaneece' },
   { source: '/miranda-rivera', destination: '/artists' },
   { source: '/beauticians', destination: '/artists' },
   { source: '/services-1', destination: '/services' },

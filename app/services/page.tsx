@@ -11,7 +11,7 @@ import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 export const metadata: Metadata = {
   title: 'Beauty Services in Elyria, OH',
   description:
-    'Organic spray tans, lash extensions and lifts, facials and dermaplaning, waxing, nails and teeth whitening at Bronze Beauties Beauty Bar in Elyria, Ohio. See menus, prices and artists.',
+    'Spray tans, lashes, facials, Botox and lip filler, waxing, nails, knotless braids and teeth whitening at Bronze Beauties Beauty Bar in Elyria, Ohio. See menus, prices and artists.',
   alternates: { canonical: '/services' },
 };
 
@@ -26,7 +26,7 @@ export default function ServicesPage() {
             Everything you need <em className="text-metal">to glow</em>
           </>
         }
-        lede="Spray tans, lashes, skin, waxing, nails and smiles, each led by a specialist under one roof in Elyria."
+        lede="Spray tans, lashes, skin, injectables, waxing, nails, braids and smiles, each led by a specialist under one roof in Elyria."
         actions={<BookLink location="services_hero" />}
       />
 
@@ -77,7 +77,7 @@ export default function ServicesPage() {
                         {s.name}
                       </Link>
                     </th>
-                    <td className="py-5 pr-6 tabular-nums">${fromPrice(s)}</td>
+                    <td className="py-5 pr-6 tabular-nums">{s.priceSummary ? 'Varies' : `$${fromPrice(s)}`}</td>
                     <td className="py-5 pr-6">
                       {s.providers.map((p, i) => {
                         const a = getProvider(p)!;

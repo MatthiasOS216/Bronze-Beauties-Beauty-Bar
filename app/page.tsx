@@ -58,7 +58,7 @@ export default function Home() {
             </span>
           </h1>
           <p className="mist-line muted mt-7 max-w-xl text-lg md:text-xl" style={{ ['--d' as string]: '560ms' }}>
-            Organic spray tans, lashes, skincare, waxing and nails by Northeast Ohio artists who make you feel as good as
+            Organic spray tans, lashes, skincare, Botox, waxing, nails and braids by Northeast Ohio artists who make you feel as good as
             you look.
           </p>
           <div className="mist-line mt-10 flex flex-wrap gap-3" style={{ ['--d' as string]: '720ms' }}>
@@ -87,7 +87,7 @@ export default function Home() {
                   Signature <em>services</em>
                 </span>
               }
-              lede="Six ways to glow, each led by a specialist. Choose a service to see the full menu, prices and who performs it."
+              lede="Eight ways to glow, each led by a specialist. Choose a service to see the full menu, prices and who performs it."
             />
             <Link href="/services" className="link-underline inline-flex items-center gap-2 font-semibold">
               All services <ArrowRight />

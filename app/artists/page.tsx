@@ -5,7 +5,7 @@ import { ArtistPlates, FinalCta, VisitStrip } from '@/components/sections/blocks
 export const metadata: Metadata = {
   title: 'Meet the Artists',
   description:
-    'Meet the artists at Bronze Beauties Beauty Bar in Elyria: Samantha Camel (spray tans, lashes, facials, teeth whitening), Jennifer Wiseman (nails) and Jazzmine Villegas (waxing, cluster lashes).',
+    'Meet the artists at Bronze Beauties in Elyria: Samantha Camel (spray tans, lashes, facials, teeth whitening), Jennifer Wiseman (nails), Jazzmine Villegas (waxing), Alanna Williams, RN (Botox, fillers) and Shaneece (nails, braids).',
   alternates: { canonical: '/artists' },
 };
 

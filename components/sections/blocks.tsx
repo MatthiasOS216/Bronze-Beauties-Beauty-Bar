@@ -157,7 +157,7 @@ export function Menu({ groups, serviceSlug }: { groups: MenuGroup[]; serviceSlug
               {g.items.map((item) => (
                 <li key={item.name} className="grid grid-cols-[1fr_auto] gap-x-6 border-b border-current/10 py-4">
                   <span className="font-medium">{item.name}</span>
-                  <span className="font-semibold tabular-nums">${item.price}</span>
+                  <span className="font-semibold tabular-nums">{item.price === undefined ? 'Varies' : `$${item.price}`}</span>
                   {item.note && <span className="muted col-span-2 mt-1 max-w-2xl text-sm">{item.note}</span>}
                 </li>
               ))}

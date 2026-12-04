@@ -15,7 +15,7 @@ export function Footer() {
             <em className="text-metal">Bronze</em> Beautiful.
           </p>
           <p className="muted mt-6 max-w-sm text-[0.95rem]">
-            Organic spray tans, lashes, skincare, waxing, nails and teeth whitening in Elyria, Ohio, serving Lorain
+            Organic spray tans, lashes, skincare, Botox and fillers, waxing, nails, braids and teeth whitening in Elyria, Ohio, serving Lorain
             County since {business.founded}.
           </p>
           <div className="mt-8 flex gap-3">

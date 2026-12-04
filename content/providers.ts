@@ -1,7 +1,7 @@
 import { portraits, type Photo } from './images';
 import type { ServiceSlug } from './services';
 
-export type BookingPlatform = 'square' | 'glossgenius';
+export type BookingPlatform = 'square' | 'glossgenius' | 'backbar';
 
 export type Provider = {
   slug: string;
@@ -22,6 +22,7 @@ export type Provider = {
 export const platformLabel: Record<BookingPlatform, string> = {
   square: 'Square',
   glossgenius: 'GlossGenius',
+  backbar: 'BackBar',
 };
 
 const utm = (url: string) =>
@@ -93,9 +94,58 @@ export const providers: Provider[] = [
       'I’m accepting new clients and I can’t wait to meet you.',
     ],
     booking: {
-      platform: 'glossgenius',
-      url: utm('https://jazzminevillegas.glossgenius.com/'),
+      // BackBar redirects /book/<slug> to /?slug=<slug> and drops query strings, so no UTM tags here.
+      platform: 'backbar',
+      url: 'https://backbarhq.com/book/barebeautiavenue',
     },
+  },
+  {
+    slug: 'alanna-williams',
+    name: 'Alanna Williams, RN',
+    firstName: 'Alanna',
+    role: 'Nurse Injector',
+    relationship: 'independent',
+    businessName: 'KKJ Aesthetics',
+    portrait: portraits.alanna,
+    specialties: ['Botox & wrinkle relaxers', 'Lip filler', 'Lip flip', 'Jaw & masseter Botox', 'Underarm sweating (hyperhidrosis)'],
+    services: ['botox-fillers'],
+    summary:
+      'Alanna is a registered nurse and the founder of KKJ Aesthetics. She specializes in Botox and dermal fillers that enhance your natural features, with personalized treatment and a welcoming, luxury experience.',
+    bio: [
+      'Hi, I’m Alanna Williams, RN, owner and founder of KKJ Aesthetics.',
+      'As a registered nurse, my passion has always been helping others feel confident, comfortable and cared for. I created KKJ Aesthetics to bring out the natural beauty in every client through personalized treatments and a welcoming, luxury experience.',
+      'I specialize in Botox and dermal fillers, with a focus on enhancing your natural features while helping you feel like the best version of yourself.',
+      'Thank you for being part of this journey and trusting me with your beauty. A little enhancement, a lot of confidence.',
+    ],
+    booking: {
+      platform: 'glossgenius',
+      url: utm('https://kkjaesthetics.glossgenius.com/'),
+      note: 'A $25–$50 deposit secures your appointment. New to injectables? Start with a consultation.',
+    },
+  },
+  {
+    slug: 'shaneece',
+    name: 'Shaneece',
+    firstName: 'Shaneece',
+    role: 'Nail Technician & Licensed Braider',
+    relationship: 'independent',
+    businessName: 'Beauty By Nini',
+    portrait: portraits.shaneece,
+    specialties: ['Acrylic & builder gel nails', 'Acrylic toes & pedicures', 'Knotless braids', 'Fulani & feed-in braids', 'Kids’ nails & braids'],
+    services: ['nails', 'hair-braiding'],
+    summary:
+      'Shaneece is a nail technician with 7 years of experience and a licensed braider. From acrylic sets and builder gel to knotless and Fulani braids for adults and kids, she brings creativity and attention to detail to every appointment.',
+    bio: [
+      'Hey everyone! I’m Shaneece, owner of Beauty By Nini, and I’m a beauty professional specializing in nail care and hair braiding.',
+      'I’m a nail technician with 7 years of experience and a licensed braider. I take pride in my work, my creativity and my attention to detail. Beauty is something I truly enjoy, and I love helping others feel confident, beautiful and good about themselves.',
+      'My goal is to provide quality services, create beautiful looks and make every client feel special. I’m excited to keep growing, perfecting my craft and sharing my passion for beauty with everyone.',
+      'Thank you for being a part of my journey!',
+    ],
+    booking: {
+      platform: 'square',
+      url: utm('https://beauty-by-nini-105860.square.site/'),
+    },
+    hoursNote: 'Mon 10am–4pm · Tue 9am–1pm & 4–7pm · Wed 10am–2pm & 4–7pm · Thu 10am–5pm · Fri 10am–2pm · Sat 8am–5pm · Sun closed',
   },
 ];
 

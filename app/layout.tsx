@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: `%s | ${business.shortName}`,
   },
   description:
-    'Organic spray tans, lash extensions, facials, waxing, nails and teeth whitening at Bronze Beauties Beauty Bar, 1083 E. Broad St. in Elyria, Ohio. Book your glow online.',
+    'Organic spray tans, lashes, facials, Botox and lip filler, waxing, nails, knotless braids and teeth whitening at Bronze Beauties Beauty Bar, 1083 E. Broad St., Elyria, Ohio.',
   applicationName: business.name,
   openGraph: {
     type: 'website',

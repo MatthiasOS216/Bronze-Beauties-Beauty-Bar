@@ -24,7 +24,7 @@ Frequently changing content is data, not markup:
 | Journal posts | `content/journal.ts` |
 | Legacy URL redirects | `content/redirects.ts` |
 
-**Prices** mirror each artist's booking page (Square for Samantha, GlossGenius for Jennifer and Jazzmine). The booking page is always the source of truth.
+**Prices** mirror each artist's booking page (GlossGenius for Samantha, Jennifer and Alanna; BackBar for Jazzmine; Square for Shaneece). The booking page is always the source of truth.
 
 **Adding or removing an artist:** edit `content/providers.ts` and each service's `providers` / `menu` in `content/services.ts`. If the artist had a page, add a redirect for it in `content/redirects.ts`.
 
