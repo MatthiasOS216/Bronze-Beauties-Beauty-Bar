@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { fromPrice, getService, services } from '@/content/services';
+import { fromLabel, fromPrice, getService, services } from '@/content/services';
 import { getProvider, providers } from '@/content/providers';
 import { reviews } from '@/content/reviews';
 import { PageHero } from '@/components/sections/PageHero';
@@ -63,7 +63,14 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
         }
       >
         <p className="mt-8 text-sm text-taupe-300">
-          From <span className="font-semibold text-bone tabular-nums">${fromPrice(s)}</span> · with{' '}
+          {s.priceSummary ? (
+            <span className="font-semibold text-bone">{s.priceSummary}</span>
+          ) : (
+            <>
+              From <span className="font-semibold text-bone tabular-nums">${fromPrice(s)}</span>
+            </>
+          )}{' '}
+          · with{' '}
           {team.map((p, i) => (
             <span key={p.slug}>
               {i > 0 && ' & '}
@@ -271,7 +278,7 @@ export default async function ServicePage({ params }: PageProps<'/[service]'>) {
                       <span className="muted mt-2 block text-[0.97rem]">{r.teaser}</span>
                     </span>
                     <span className="inline-flex items-center gap-2 text-sm font-semibold text-champagne">
-                      From ${fromPrice(r)} <ArrowUpRight />
+                      <span className="inline-block first-letter:uppercase">{fromLabel(r)}</span> <ArrowUpRight />
                     </span>
                   </Link>
                 </li>

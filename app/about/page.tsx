@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const timeline = [
   { year: '2018', text: 'Samantha launches Bronze Beauties as a mobile organic spray-tan service.' },
   { year: 'Growing', text: 'Demand grows, and so does the menu: lashes, facials, teeth whitening and more.' },
-  { year: 'Today', text: 'A full beauty bar in Elyria, home to independent nail and waxing artists alongside Samantha.' },
+  { year: 'Today', text: 'A full beauty bar in Elyria, home to independent nail, waxing, braiding and injectable artists alongside Samantha.' },
 ];
 
 export default function AboutPage() {

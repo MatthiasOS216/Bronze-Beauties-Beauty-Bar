@@ -7,11 +7,14 @@ export type ServiceSlug =
   | 'organic-spray-tanning'
   | 'lashes'
   | 'facials'
+  | 'botox-fillers'
   | 'waxing'
   | 'nails'
+  | 'hair-braiding'
   | 'teeth-whitening';
 
-export type MenuItem = { name: string; price: number; note?: string; addOn?: boolean };
+/** price is omitted when the artist prices it at the appointment (e.g. Botox by units). */
+export type MenuItem = { name: string; price?: number; note?: string; addOn?: boolean };
 export type MenuGroup = { title?: string; provider: string; items: MenuItem[] };
 export type Faq = { q: string; a: string };
 
@@ -35,6 +38,8 @@ export type Service = {
   aftercare?: string[];
   faqs: Faq[];
   related: ServiceSlug[];
+  /** Shown instead of "from $X" when most of the menu is priced at the appointment. */
+  priceSummary?: string;
 };
 
 export const services: Service[] = [
@@ -257,7 +262,97 @@ export const services: Service[] = [
         a: 'Yes. The Gentleman’s Facial is tailored to men’s skin, focusing on shaving irritation, congestion and environmental stress.',
       },
     ],
-    related: ['lashes', 'waxing', 'organic-spray-tanning'],
+    related: ['botox-fillers', 'lashes', 'waxing'],
+  },
+  {
+    slug: 'botox-fillers',
+    name: 'Botox & Dermal Fillers',
+    shortName: 'Botox & Fillers',
+    eyebrow: 'A little enhancement, a lot of confidence',
+    h1: 'Botox and lip filler in Elyria, Ohio',
+    metaTitle: 'Botox & Lip Filler in Elyria, OH',
+    metaDescription:
+      'Botox, lip flips, lip filler and underarm sweat treatment by Alanna Williams, RN, of KKJ Aesthetics at Bronze Beauties Beauty Bar in Elyria, Ohio. Natural-looking results.',
+    lede: 'Natural-looking Botox and dermal fillers from a registered nurse, designed to enhance your features, never change them.',
+    teaser: 'Botox, lip flips and lip filler with a registered nurse.',
+    intro: [
+      'Alanna Williams is a registered nurse and the founder of KKJ Aesthetics. From her suite at Bronze Beauties she offers Botox for frown lines, forehead lines, crow’s feet, lip lines and the jaw, plus lip flips, lip filler and Botox for underarm sweating.',
+      'Every treatment starts with your goals and your medical history, and is planned to keep you looking like yourself: refreshed, smoother and more confident.',
+    ],
+    providers: ['alanna-williams'],
+    hero: portraits.alanna,
+    gallery: [],
+    process: [
+      { title: 'Consultation', body: 'Talk through your goals, areas of concern, medical history, medications, allergies and any past cosmetic treatments.' },
+      { title: 'Your plan', body: 'Alanna recommends the areas and amount that fit your goals, and confirms your price before you start.' },
+      { title: 'Treatment', body: 'Quick, precise injections. Most Botox areas take about 15 minutes; lip filler takes about an hour.' },
+      { title: 'Follow-up', body: 'Botox settles over the following days. A follow-up visit lets Alanna check your results.' },
+    ],
+    menu: [
+      {
+        title: 'Botox',
+        provider: 'alanna-williams',
+        items: [
+          { name: 'Consultation', note: 'Goals, medical history, medications, allergies and past treatments. A $25 deposit holds your spot.' },
+          { name: 'Frown lines (glabellar)', note: 'Typically 10–20 units. Priced by units at your appointment.' },
+          { name: 'Forehead lines', note: 'Typically 10–30 units.' },
+          { name: 'Crow’s feet', note: 'Typically 6–12 units.' },
+          { name: 'Lip lines', note: 'Smoker’s or straw lines. Typically 2–10 units.' },
+          { name: 'Masseter & temporalis (jaw)', note: 'For jaw clenching and teeth grinding. Typically 25–30 units per side.' },
+          { name: 'Lip flip', price: 120, note: 'A few units above the lip for a softer, fuller-looking upper lip.' },
+          { name: 'Underarm sweating (hyperhidrosis)', price: 500, note: 'Starting price. Usually about 50 units per side.' },
+        ],
+      },
+      {
+        title: 'Dermal filler',
+        provider: 'alanna-williams',
+        items: [{ name: 'Lip filler', price: 450, note: 'Enhances lip volume, shape and symmetry. About 60 minutes.' }],
+      },
+      {
+        title: 'Botox parties',
+        provider: 'alanna-williams',
+        items: [
+          {
+            name: 'Host a Botox party',
+            note: 'Gather at least 5 friends seeking treatment for a 2-hour group appointment. $50 flat hosting rate.',
+          },
+        ],
+      },
+    ],
+    prep: [
+      'Book a consultation first if you’re new to injectables.',
+      'Tell Alanna about any medications, supplements, allergies and recent cosmetic treatments.',
+      'Come with a clean face if you can, especially for lip filler.',
+    ],
+    aftercare: [
+      'Follow the aftercare instructions Alanna gives you for your treatment.',
+      'Don’t rub or massage treated areas unless you’re told to.',
+      'Reach out to Alanna through KKJ Aesthetics with any questions after your visit.',
+    ],
+    faqs: [
+      {
+        q: 'Who performs Botox and filler at Bronze Beauties?',
+        a: 'Alanna Williams, a registered nurse and the founder of KKJ Aesthetics. She runs her own suite inside Bronze Beauties and books through her own booking page.',
+      },
+      {
+        q: 'How much does Botox cost?',
+        a: 'Botox is priced by the number of units your areas need, so Alanna confirms your price at your consultation. Each area on the menu lists a typical unit range. A lip flip is $120 and lip filler is $450.',
+      },
+      {
+        q: 'Will I still look like myself?',
+        a: 'That’s the goal. Alanna focuses on enhancing your natural features, so you look refreshed and confident, not overdone.',
+      },
+      {
+        q: 'What’s the difference between a lip flip and lip filler?',
+        a: 'A lip flip uses a few units of Botox to relax the muscle above your lip so it rolls slightly outward. Lip filler adds actual volume and shape with dermal filler.',
+      },
+      {
+        q: 'Can I host a Botox party?',
+        a: 'Yes. Gather at least 5 friends who want treatment and pick a date. There’s a $50 flat hosting rate, and the appointment runs about 2 hours.',
+      },
+    ],
+    related: ['facials', 'lashes', 'teeth-whitening'],
+    priceSummary: 'Priced by treatment',
   },
   {
     slug: 'waxing',
@@ -365,14 +460,15 @@ export const services: Service[] = [
     h1: 'Acrylic, Gel-X and custom nail art in Elyria',
     metaTitle: 'Acrylic Nails, Gel-X & Nail Art in Elyria, OH',
     metaDescription:
-      'Acrylic full sets and fills, Gel-X, builder gel and gel pedicures with custom nail art by Jennifer Wiseman of Nailed It By Jenny at Bronze Beauties in Elyria, Ohio.',
+      'Acrylic sets and fills, Gel-X, builder gel, pedicures, acrylic toes and custom nail art by Jennifer of Nailed It By Jenny and Shaneece of Beauty By Nini in Elyria, Ohio.',
     lede: 'Clean solid sets or full custom art with gems, florals, chrome and hand-painted detail. Your nails are in the right hands.',
     teaser: 'Acrylics, Gel-X, builder gel and custom art.',
     intro: [
-      'Jennifer Wiseman is a licensed nail technician who runs Nailed It By Jenny from her suite at Bronze Beauties. From a crisp solid-color set to a fully custom design with gems, charms, florals and line work, every set is built to last and made to be noticed.',
-      'Every photo on this page is Jennifer’s own work.',
+      'Two nail artists work from their own suites at Bronze Beauties. Jennifer Wiseman, a licensed nail technician, runs Nailed It By Jenny: from a crisp solid-color set to a fully custom design with gems, charms, florals and line work, every set is built to last and made to be noticed.',
+      'Shaneece of Beauty By Nini brings 7 years of experience with acrylic sets, builder gel, manicures, acrylic toes and foot spas, plus kids’ sets for ages 3 to 13 and acrylics for seniors.',
+      'The portfolio photos on this page are Jennifer’s work.',
     ],
-    providers: ['jennifer-wiseman'],
+    providers: ['jennifer-wiseman', 'shaneece'],
     hero: nailWork[0],
     gallery: nailWork,
     process: [
@@ -420,6 +516,61 @@ export const services: Service[] = [
           { name: 'Toe polish change', price: 20, addOn: true },
         ],
       },
+      {
+        title: 'Acrylic sets & fills',
+        provider: 'shaneece',
+        items: [
+          { name: 'Short full set: solid color', price: 55 },
+          { name: 'Medium full set: solid color', price: 65 },
+          { name: 'Long full set: solid color', price: 75 },
+          { name: 'XL long full set: solid color', price: 85 },
+          { name: 'Fill-in', price: 45, note: 'Plain polish only.' },
+          { name: 'Acrylic overlay', price: 50 },
+          { name: 'Senior acrylics (60+)', price: 40 },
+        ],
+      },
+      {
+        title: 'Gel & manicures',
+        provider: 'shaneece',
+        items: [
+          { name: 'Builder gel', price: 45, note: 'Solid color. Add length for $10.' },
+          { name: 'Builder gel fill-in', price: 35, note: 'Solid color.' },
+          { name: 'Manicure', price: 40 },
+          { name: 'Gel polish change', price: 25 },
+          { name: 'Soak-off', price: 25, addOn: true },
+          { name: 'Nail fix', price: 10, addOn: true },
+        ],
+      },
+      {
+        title: 'Toes & foot spa',
+        provider: 'shaneece',
+        items: [
+          { name: 'Foot spa', price: 50 },
+          { name: 'Gel toes (dry pedicure)', price: 30 },
+          { name: 'Acrylic toes: plain', price: 55 },
+          { name: 'Acrylic toes: design or French tip', price: 65 },
+          { name: 'Acrylic big toe with gel polish', price: 40 },
+          { name: 'Acrylic big toe fill with French tip', price: 35 },
+        ],
+      },
+      {
+        title: 'Nail art & extras',
+        provider: 'shaneece',
+        items: [
+          { name: 'Minimal design or French tip', price: 10, addOn: true, note: 'Design on 2–4 nails.' },
+          { name: 'Nail art on every nail', price: 20, addOn: true, note: 'Gems and charms not included.' },
+          { name: 'Charms, gems or junk nails', price: 10, addOn: true, note: 'A few accent nails. Full bling on every nail is booked as nail art.' },
+        ],
+      },
+      {
+        title: 'Kids’ nails',
+        provider: 'shaneece',
+        items: [
+          { name: 'Kids’ acrylic nails', price: 50, note: 'Ages 8–13, with designs. Gems and 3D art are extra.' },
+          { name: 'Kids’ gel manicure', price: 20, note: 'Ages 3–13.' },
+          { name: 'Kids’ gel toes (dry pedicure)', price: 20 },
+        ],
+      },
     ],
     aftercare: [
       'Use cuticle oil daily to keep the nail and surrounding skin healthy.',
@@ -430,7 +581,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'Is there a deposit?',
-        a: 'Yes. Jennifer asks for a $10 deposit when you book to secure your appointment, and it goes toward your service.',
+        a: 'Jennifer asks for a $10 deposit when you book to secure your appointment, and it goes toward your service. Shaneece’s booking page shows any deposit or policy before you confirm.',
+      },
+      {
+        q: 'Do you do kids’ nails?',
+        a: 'Yes. Shaneece offers kids’ gel manicures and gel toes for ages 3–13 and kids’ acrylic sets with designs for ages 8–13.',
       },
       {
         q: 'What’s the difference between acrylic, Gel-X and builder gel?',
@@ -445,7 +600,106 @@ export const services: Service[] = [
         a: 'Before. Book nails ahead of your spray tan so the tan isn’t disturbed and there’s no residue on fresh polish.',
       },
     ],
-    related: ['organic-spray-tanning', 'lashes', 'waxing'],
+    related: ['hair-braiding', 'organic-spray-tanning', 'lashes'],
+  },
+  {
+    slug: 'hair-braiding',
+    name: 'Hair Braiding',
+    shortName: 'Braids',
+    eyebrow: 'Neat parts, lasting style',
+    h1: 'Knotless braids and hair braiding in Elyria, Ohio',
+    metaTitle: 'Knotless Braids & Hair Braiding in Elyria, OH',
+    metaDescription:
+      'Knotless, Fulani, feed-in and kids’ braids by Shaneece, a licensed braider, at Bronze Beauties Beauty Bar in Elyria, Ohio. Braiding hair included on most knotless styles.',
+    lede: 'Knotless, Fulani, feed-in and natural-hair styles for adults and kids, from a licensed braider who takes pride in every part.',
+    teaser: 'Knotless, Fulani, feed-in and kids’ braids.',
+    intro: [
+      'Shaneece is a licensed braider and the owner of Beauty By Nini. She braids knotless styles in large, medium and smedium sizes, Fulani and tribal braids, feed-in and French braids, crochet, and men’s singles and twists, plus a full menu of kids’ styles.',
+      'Synthetic braiding hair is included on most knotless and Fulani styles, so you can just show up. Each service on the menu notes what’s included.',
+    ],
+    providers: ['shaneece'],
+    hero: portraits.shaneece,
+    gallery: [],
+    process: [
+      { title: 'Pick your style', body: 'Choose the style, size and length. Check the menu note to see whether braiding hair is included.' },
+      { title: 'Arrive ready', body: 'Unless Shaneece tells you otherwise, come with your hair washed, detangled and fully dry.' },
+      { title: 'Settle in', body: 'Bigger styles take time, from about 1 hour for feed-ins to 5–7 hours for smedium knotless. Bring a snack and a charger.' },
+      { title: 'Keep it fresh', body: 'Wrap your braids at night and book a knotless touch-up to extend your style.' },
+    ],
+    menu: [
+      {
+        title: 'Knotless & Fulani',
+        provider: 'shaneece',
+        items: [
+          { name: 'Large knotless braids', price: 110, note: 'Hair included.' },
+          { name: 'Medium knotless braids', price: 200, note: 'Synthetic hair included.' },
+          { name: 'Smedium knotless braids', price: 270, note: 'Synthetic hair included, 26 inches.' },
+          { name: 'Shoulder or bob-length knotless', price: 140, note: 'Synthetic hair included.' },
+          { name: 'Fulani / tribal braids: medium', price: 165, note: 'Synthetic hair included.' },
+          { name: 'Knotless touch-up', price: 60 },
+        ],
+      },
+      {
+        title: 'Braided styles',
+        provider: 'shaneece',
+        items: [
+          { name: 'Two French braids', price: 30 },
+          { name: 'Feed-in French braids', price: 40 },
+          { name: 'Front half braided', price: 40 },
+          { name: 'Braids to the scalp', price: 55 },
+          { name: 'Crochet', price: 70, note: 'Hair not included.' },
+          { name: 'Men’s singles or twists: shoulder length', price: 70 },
+          { name: 'Men’s singles or twists: mid-back or longer', price: 85 },
+          { name: 'Add boho to braids', price: 40, addOn: true },
+          { name: 'Hair take-down', price: 65, addOn: true, note: 'Price may vary.' },
+        ],
+      },
+      {
+        title: 'Kids’ braids',
+        provider: 'shaneece',
+        items: [
+          { name: 'Kids’ front half braided', price: 30, note: '4–8 braids in front on natural hair. Ages 3–13.' },
+          { name: 'Kids’ braided ponytail', price: 50, note: 'Ages 3–12.' },
+          { name: 'Kids’ natural hair braids', price: 55, note: 'Ages 3–10.' },
+          { name: 'Kids’ natural hair with beads', price: 70, note: 'Beads and accessories included.' },
+          { name: 'Kids’ large knotless', price: 90, note: 'Ages 3–16. Synthetic hair included.' },
+          { name: 'Kids’ medium knotless', price: 115, note: 'Ages 3–16. Synthetic hair included.' },
+          { name: 'Kids’ shoulder or bob-length knotless', price: 125 },
+          { name: 'Kids’ Fulani / tribal braids', price: 125, note: 'Ages 3–12.' },
+          { name: 'Kids’ smedium knotless', price: 150, note: 'Ages 3–16. Synthetic hair included.' },
+          { name: 'Kids’ small knotless', price: 180, note: 'Ages 5–16. Hair included.' },
+        ],
+      },
+    ],
+    prep: [
+      'Wash, detangle and fully dry your hair before your appointment unless you’ve arranged otherwise.',
+      'Skip heavy oils and products on the day.',
+      'For crochet styles, bring your hair. It isn’t included.',
+    ],
+    aftercare: [
+      'Sleep in a satin scarf or bonnet to keep braids neat and reduce frizz.',
+      'Keep your scalp clean and lightly moisturized.',
+      'Don’t leave braids in too long. Book a touch-up or take-down when your new growth shows.',
+    ],
+    faqs: [
+      {
+        q: 'Is braiding hair included?',
+        a: 'Synthetic braiding hair is included on most knotless and Fulani styles, for adults and kids. Crochet hair isn’t included. Each service on the menu says what’s included.',
+      },
+      {
+        q: 'How long does a braiding appointment take?',
+        a: 'Anywhere from about 40 minutes for two French braids to 5–7 hours for medium or smedium knotless. The booking page shows the time for each style.',
+      },
+      {
+        q: 'Do you braid kids’ hair?',
+        a: 'Yes. Shaneece has a full kids’ menu for ages 3–16: knotless, Fulani, natural-hair braids with or without beads, braided ponytails and front-half styles.',
+      },
+      {
+        q: 'What’s the difference between knotless and traditional box braids?',
+        a: 'Knotless braids start with your natural hair and gradually feed in braiding hair, so there’s no knot at the root. They’re lighter, lie flatter and put less tension on your scalp.',
+      },
+    ],
+    related: ['nails', 'lashes', 'waxing'],
   },
   {
     slug: 'teeth-whitening',
@@ -502,5 +756,14 @@ export const services: Service[] = [
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
-export const fromPrice = (s: Service) =>
-  Math.min(...s.menu.flatMap((g) => g.items.filter((i) => !i.addOn).map((i) => i.price)));
+/** Lowest listed price among items (ignoring add-ons unless that's all there is). */
+export const minPrice = (items: MenuItem[]) => {
+  const priced = items.filter((i): i is MenuItem & { price: number } => i.price !== undefined);
+  const main = priced.filter((i) => !i.addOn);
+  return Math.min(...(main.length ? main : priced).map((i) => i.price));
+};
+
+export const fromPrice = (s: Service) => minPrice(s.menu.flatMap((g) => g.items));
+
+/** "from $55", or the service's own price summary when it's priced at the appointment. */
+export const fromLabel = (s: Service) => s.priceSummary ?? `from $${fromPrice(s)}`;

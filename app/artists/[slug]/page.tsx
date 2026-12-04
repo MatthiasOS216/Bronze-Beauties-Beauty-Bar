@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getProvider, platformLabel, providers } from '@/content/providers';
-import { fromPrice, getService } from '@/content/services';
+import { fromLabel, getService } from '@/content/services';
 import { nailWork, photos, type Photo } from '@/content/images';
 import { PageHero } from '@/components/sections/PageHero';
 import { FinalCta, Gallery, SectionHeading } from '@/components/sections/blocks';
@@ -22,6 +22,8 @@ const portfolio: Record<string, Photo[]> = {
   'samantha-camel': [photos.sprayTanSalon, photos.sprayTanResults, photos.facial, photos.sprayTanEditorial, photos.teeth2, photos.teeth1],
   'jennifer-wiseman': nailWork,
   'jazzmine-villegas': [],
+  'alanna-williams': [],
+  shaneece: [],
 };
 
 export async function generateMetadata({ params }: PageProps<'/artists/[slug]'>): Promise<Metadata> {
@@ -97,7 +99,7 @@ export default async function ArtistPage({ params }: PageProps<'/artists/[slug]'
                     <Link href={`/${s.slug}`} className="flex items-center justify-between gap-4 border-b border-ink/15 py-4 hover:text-bronze-700">
                       <span className="font-display text-xl">{s.name}</span>
                       <span className="inline-flex items-center gap-2 text-sm tabular-nums text-taupe-600">
-                        from ${fromPrice(s)} <ArrowUpRight />
+                        {fromLabel(s)} <ArrowUpRight />
                       </span>
                     </Link>
                   </li>

@@ -3,9 +3,9 @@ import { bookingTargets, serviceSlugs } from './routes';
 
 test.describe('Booking flow', () => {
   test('service with one artist goes straight to that artist’s booking page', async ({ page }) => {
-    await page.goto('/book?service=nails');
-    const cta = page.getByRole('link', { name: /Continue to Jennifer’s booking page/ });
-    await expect(cta).toHaveAttribute('href', /jenniferwiseman1\.glossgenius\.com\/services/);
+    await page.goto('/book?service=waxing');
+    const cta = page.getByRole('link', { name: /Continue to Jazzmine’s booking page/ });
+    await expect(cta).toHaveAttribute('href', /backbarhq\.com\/book\/barebeautiavenue/);
   });
 
   test('lashes asks which artist, then hands off correctly', async ({ page }) => {
@@ -15,7 +15,7 @@ test.describe('Booking flow', () => {
     await page.getByRole('link', { name: /Jazzmine Villegas/ }).click();
     await expect(page.getByRole('link', { name: /Continue to Jazzmine’s booking page/ })).toHaveAttribute(
       'href',
-      /jazzminevillegas\.glossgenius\.com/,
+      /backbarhq\.com\/book\/barebeautiavenue/,
     );
   });
 
@@ -24,19 +24,29 @@ test.describe('Booking flow', () => {
       await page.goto(`/book?artist=${p.slug}`);
       const href = await page.getByRole('link', { name: new RegExp(`Continue to ${p.firstName}`) }).getAttribute('href');
       expect(new URL(href!).host).toBe(p.host);
-      expect(href).toContain('utm_source=bronzebeautiesbeautybar.com');
+      if (p.utm !== false) expect(href).toContain('utm_source=bronzebeautiesbeautybar.com');
     }
   });
 
-  test('an artist who doesn’t offer the service is ignored', async ({ page }) => {
-    await page.goto('/book?service=nails&artist=jazzmine-villegas');
-    await expect(page.getByRole('link', { name: /Continue to Jennifer/ })).toBeVisible();
+  test('nails asks which artist and can hand off to Shaneece', async ({ page }) => {
+    await page.goto('/book?service=nails&artist=shaneece');
+    await expect(page.getByRole('link', { name: /Continue to Shaneece’s booking page/ })).toHaveAttribute(
+      'href',
+      /beauty-by-nini-105860\.square\.site/,
+    );
   });
 
-  test('every service page Book CTA opens a GlossGenius booking page in a new tab', async ({ page }) => {
+  test('an artist who doesn’t offer the service is ignored', async ({ page }) => {
+    await page.goto('/book?service=waxing&artist=jennifer-wiseman');
+    await expect(page.getByRole('link', { name: /Continue to Jazzmine/ })).toBeVisible();
+  });
+
+  test('every service page Book CTA opens the right artist’s booking page in a new tab', async ({ page }) => {
     const expectedHost: Record<string, string> = {
       nails: 'jenniferwiseman1.glossgenius.com',
-      waxing: 'jazzminevillegas.glossgenius.com',
+      waxing: 'backbarhq.com',
+      'botox-fillers': 'kkjaesthetics.glossgenius.com',
+      'hair-braiding': 'beauty-by-nini-105860.square.site',
     };
     for (const slug of serviceSlugs) {
       await page.goto(`/${slug}`);

@@ -39,7 +39,7 @@ const policies = [
   {
     title: 'A calm, child-free studio',
     points: [
-      'To keep the studio relaxing for every client, please don’t bring children to your appointment.',
+      'To keep the studio relaxing for every client, please don’t bring children to your appointment unless they’re booked for a service.',
       'Childcare fell through? Let us know and we’ll gladly help you reschedule.',
       'Minors receiving services need a parent or guardian’s supervision and consent.',
     ],
@@ -47,7 +47,7 @@ const policies = [
   {
     title: 'Independent artists',
     points: [
-      'Jennifer (Nailed It By Jenny) and Jazzmine (Bare Beauti Avenue) book through their own booking pages, which may include a deposit or their own terms. Jennifer asks for a $10 deposit that goes toward your service.',
+      'Jennifer (Nailed It By Jenny), Jazzmine (Bare Beauti Avenue), Alanna (KKJ Aesthetics) and Shaneece (Beauty By Nini) book through their own booking pages, which may include a deposit or their own terms. Jennifer asks for a $10 deposit that goes toward your service, and Alanna asks for a $25–$50 deposit depending on the treatment.',
       'Your booking confirmation always shows the terms that apply to your appointment.',
     ],
   },

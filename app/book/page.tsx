@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { business } from '@/content/business';
 import { getProvider, platformLabel, providers, type Provider } from '@/content/providers';
-import { fromPrice, getService, services, type Service } from '@/content/services';
+import { fromLabel, getService, minPrice, services, type Service } from '@/content/services';
 import { bookHref } from '@/components/ui/BookLink';
 import { ArrowLeft, ArrowUpRight } from '@/components/ui/icons';
 import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
@@ -11,7 +11,7 @@ import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
 export const metadata: Metadata = {
   title: 'Book an Appointment',
   description:
-    'Book your spray tan, lashes, facial, waxing, nails or teeth whitening at Bronze Beauties Beauty Bar in Elyria, Ohio. Choose a service and artist, then pick your time.',
+    'Book your spray tan, lashes, facial, Botox or filler, waxing, nails, braids or teeth whitening at Bronze Beauties Beauty Bar in Elyria, Ohio. Choose a service and artist, then pick your time.',
   alternates: { canonical: '/book' },
 };
 
@@ -26,8 +26,7 @@ function offeringSummary(service: Service, provider: Provider) {
   const groups = service.menu.filter((g) => g.provider === provider.slug);
   const items = groups.flatMap((g) => g.items);
   const label = groups.map((g) => g.title).filter(Boolean).join(' · ') || service.name;
-  const main = items.filter((i) => !i.addOn);
-  return { label, from: Math.min(...(main.length ? main : items).map((i) => i.price)), count: items.length };
+  return { label, from: service.priceSummary ?? `from $${minPrice(items)}`, count: items.length };
 }
 
 export default async function BookPage({ searchParams }: PageProps<'/book'>) {
@@ -78,7 +77,7 @@ export default async function BookPage({ searchParams }: PageProps<'/book'>) {
                     </span>
                     <span>
                       <span className="block font-display text-2xl">{s.shortName}</span>
-                      <span className="muted block text-sm tabular-nums">from ${fromPrice(s)}</span>
+                      <span className="muted block text-sm tabular-nums">{fromLabel(s)}</span>
                     </span>
                   </Link>
                 </li>
@@ -129,7 +128,7 @@ export default async function BookPage({ searchParams }: PageProps<'/book'>) {
                         <span className="block font-display text-3xl">{p.name}</span>
                         <span className="mt-1 block text-sm text-champagne">{o.label}</span>
                         <span className="muted mt-3 block text-sm tabular-nums">
-                          {o.count} {o.count === 1 ? 'service' : 'services'} · from ${o.from}
+                          {o.count} {o.count === 1 ? 'service' : 'services'} · {o.from}
                         </span>
                       </span>
                     </Link>

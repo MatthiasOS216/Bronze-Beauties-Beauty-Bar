@@ -1,6 +1,6 @@
 import { business, hours, siteUrl } from '@/content/business';
 import type { Provider } from '@/content/providers';
-import type { Faq, Service } from '@/content/services';
+import { services, type Faq, type Service } from '@/content/services';
 
 const BUSINESS_ID = `${siteUrl}/#business`;
 
@@ -10,7 +10,7 @@ export function businessSchema(): Json {
   const openDays = hours.filter((h) => h.open && h.close);
   return {
     '@context': 'https://schema.org',
-    '@type': ['BeautySalon', 'TanningSalon'],
+    '@type': ['BeautySalon', 'TanningSalon', 'NailSalon', 'HairSalon'],
     '@id': BUSINESS_ID,
     name: business.name,
     url: siteUrl,
@@ -41,6 +41,14 @@ export function businessSchema(): Json {
       closes: h.close,
     })),
     sameAs: [business.social.instagram, business.social.facebook],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Beauty services',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@id': `${siteUrl}/${s.slug}#service`, '@type': 'Service', name: s.name, url: `${siteUrl}/${s.slug}` },
+      })),
+    },
   };
 }
 
@@ -72,8 +80,7 @@ export function serviceSchema(service: Service, providerList: Provider[]): Json 
       itemListElement: service.menu.flatMap((group) =>
         group.items.map((item) => ({
           '@type': 'Offer',
-          price: item.price.toFixed(2),
-          priceCurrency: 'USD',
+          ...(item.price !== undefined ? { price: item.price.toFixed(2), priceCurrency: 'USD' } : {}),
           itemOffered: {
             '@type': 'Service',
             name: item.name,
