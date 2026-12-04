@@ -5,7 +5,7 @@ import logoMark from '@/images/logo-mark.png';
 import samantha from '@/images/samantha-camel.jpg';
 import jennifer from '@/images/jennifer-wiseman.jpg';
 import jazzmine from '@/images/jazzmine-villegas.jpg';
-// Placeholder monograms until real photos arrive: overwrite these two files with the photos (same names).
+// Alanna's portrait is a placeholder monogram until her photo arrives: overwrite the file (same name).
 import alanna from '@/images/alanna-williams.jpg';
 import shaneece from '@/images/shaneece.jpg';
 import sprayTanSalon from '@/images/spray-tan-salon.jpg';
@@ -50,7 +50,7 @@ export const portraits = {
   jennifer: { src: jennifer, alt: 'Jennifer Wiseman, nail technician' },
   jazzmine: { src: jazzmine, alt: 'Jazzmine Villegas, esthetician and wax specialist, smiling' },
   alanna: { src: alanna, alt: 'Alanna Williams, RN, owner of KKJ Aesthetics' },
-  shaneece: { src: shaneece, alt: 'Shaneece, nail technician and braider, owner of Beauty By Nini' },
+  shaneece: { src: shaneece, alt: 'Shaneece, nail technician and braider, smiling' },
 } satisfies Record<string, Photo>;
 
 export const photos = {
