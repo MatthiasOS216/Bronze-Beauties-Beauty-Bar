@@ -64,8 +64,9 @@ export default async function ArtistPage({ params }: PageProps<'/artists/[slug]'
         }
       >
         <p className="mt-6 text-sm text-taupe-300">
-          {p.businessName ? `${p.businessName} · ` : ''}Books on {platformLabel[p.booking.platform]}
-          {p.booking.note ? ` · ${p.booking.note}` : ''}
+          {p.businessName ? `${p.businessName} · ` : ''}
+          {p.booking.paused ? p.booking.note : `Books on ${platformLabel[p.booking.platform]}`}
+          {!p.booking.paused && p.booking.note ? ` · ${p.booking.note}` : ''}
         </p>
       </PageHero>
 

@@ -1,7 +1,8 @@
 import { portraits, type Photo } from './images';
 import type { ServiceSlug } from './services';
+import { bookingNoticeHref } from './booking-notice';
 
-export type BookingPlatform = 'square' | 'glossgenius' | 'backbar';
+export type BookingPlatform = 'square' | 'glossgenius' | 'backbar' | 'phone';
 
 export type Provider = {
   slug: string;
@@ -15,7 +16,11 @@ export type Provider = {
   services: ServiceSlug[];
   summary: string;
   bio: string[];
-  booking: { platform: BookingPlatform; url: string; note?: string };
+  /**
+   * paused: online booking is off for now. Her Book buttons open the booking notice
+   * (components/site/BookingNotice.tsx) instead of a booking page.
+   */
+  booking: { platform: BookingPlatform; url: string; note?: string; paused?: boolean };
   hoursNote?: string;
 };
 
@@ -23,6 +28,7 @@ export const platformLabel: Record<BookingPlatform, string> = {
   square: 'Square',
   glossgenius: 'GlossGenius',
   backbar: 'BackBar',
+  phone: 'call or text',
 };
 
 const utm = (url: string) =>
@@ -46,10 +52,13 @@ export const providers: Provider[] = [
       'Her approach is simple: clean, skin-friendly products paired with results-driven technique. Whether it’s a custom spray tan, a full set of lashes or a facial built around your skin that day, she wants you to leave confident, glowing and cared for.',
       'When she’s not in the studio, Samantha is at home with her husband and their five children.',
     ],
+    // Online booking paused 2026-12 while Samantha moves to a new booking system.
+    // Guests call or text the studio line until it's integrated.
     booking: {
-      platform: 'glossgenius',
-      url: utm('https://samanthacamel.glossgenius.com/'),
-      note: 'Appointments are limited, so book early to secure your spot.',
+      platform: 'phone',
+      url: bookingNoticeHref,
+      paused: true,
+      note: 'Online booking is paused while Samantha moves to a new booking system. Call or text to book.',
     },
   },
   {
@@ -149,7 +158,7 @@ export const providers: Provider[] = [
   },
 ];
 
-/** Samantha's GlossGenius page: where a general "Book now" goes. */
+/** Where a general "Book now" goes: Samantha's booking (currently the booking notice). */
 export const mainBookingUrl = providers[0].booking.url;
 
 export const getProvider = (slug: string) => providers.find((p) => p.slug === slug);

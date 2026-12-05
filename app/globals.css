@@ -248,6 +248,48 @@
   .prose-bb {
     max-width: 66ch;
   }
+
+  /* Booking notice (components/site/BookingNotice.tsx): centered card on desktop,
+     bottom sheet on phones so it never fills the whole screen. */
+  .booking-notice {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    padding: 0;
+    border: 1px solid var(--color-umber);
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--color-espresso);
+    color: var(--color-bone);
+    box-shadow: 0 -20px 60px rgb(0 0 0 / 0.45);
+  }
+  .booking-notice[open] {
+    animation: notice-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .booking-notice::backdrop {
+    background: rgb(14 11 9 / 0.6);
+    backdrop-filter: blur(3px);
+  }
+  @media (min-width: 640px) {
+    .booking-notice {
+      margin: auto;
+      max-width: 34rem;
+      border-bottom: 1px solid var(--color-umber);
+      border-radius: 1.25rem;
+    }
+  }
+  @keyframes notice-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .booking-notice[open] {
+      animation: none;
+    }
+  }
 }
 
 /* Scroll reveals: content is visible by default; JS opts elements into the effect. */

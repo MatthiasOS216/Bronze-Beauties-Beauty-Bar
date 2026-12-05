@@ -5,9 +5,10 @@ import { ArrowRight } from './icons';
 import { BookingPopupLink } from './BookingPopupLink';
 
 /**
- * Where a Book button sends the client. Every button opens a GlossGenius page directly:
+ * Where a Book button sends the client. Every button opens the artist’s booking page directly:
  * a named artist goes to her page, a service Samantha offers goes to Samantha, and a
- * service only another artist offers (nails, waxing) goes to that artist.
+ * service only another artist offers (nails, waxing) goes to that artist. Samantha’s online
+ * booking is paused, so her buttons open the booking notice (see content/booking-notice.ts).
  */
 export function bookingUrl(opts: { service?: string; artist?: string } = {}) {
   const service = opts.service ? services.find((s) => s.slug === opts.service) : undefined;
