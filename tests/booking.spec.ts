@@ -41,6 +41,13 @@ test.describe('Booking flow', () => {
     await expect(page.getByRole('link', { name: /Continue to Jazzmine/ })).toBeVisible();
   });
 
+  test('Samantha’s /book page asks guests to call or text', async ({ page }) => {
+    await page.goto('/book?artist=samantha-camel');
+    await expect(page.getByRole('link', { name: /Continue to Samantha/ })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Text Samantha' })).toHaveAttribute('href', 'sms:+14403056066');
+    await expect(page.locator('a[href*="glossgenius"]')).toHaveCount(0);
+  });
+
   test('every service page Book CTA opens the right artist’s booking page in a new tab', async ({ page }) => {
     const expectedHost: Record<string, string> = {
       nails: 'jenniferwiseman1.glossgenius.com',
@@ -51,22 +58,57 @@ test.describe('Booking flow', () => {
     for (const slug of serviceSlugs) {
       await page.goto(`/${slug}`);
       const cta = page.locator('[data-cta-location="service_hero"]');
-      await expect(cta).toHaveAttribute('target', '_blank');
       const href = await cta.getAttribute('href');
-      expect(new URL(href!).host).toBe(expectedHost[slug] ?? 'samanthacamel.glossgenius.com');
+      if (expectedHost[slug]) {
+        await expect(cta).toHaveAttribute('target', '_blank');
+        expect(new URL(href!).host, slug).toBe(expectedHost[slug]);
+      } else {
+        // Samantha's services: online booking paused, the button opens the booking notice.
+        expect(href, slug).toBe('/book?artist=samantha-camel');
+      }
     }
   });
 
-  test('header Book now goes straight to Samantha’s GlossGenius', async ({ page, isMobile }) => {
+  test('Samantha’s service Book button opens the booking notice', async ({ page }) => {
+    await page.goto('/organic-spray-tanning');
+    await page.locator('[data-cta-location="service_hero"]').click();
+    const notice = page.getByRole('dialog', { name: /Booking with Samantha/ });
+    await expect(notice).toBeVisible();
+    await expect(notice.getByRole('link', { name: 'Text Samantha' })).toHaveAttribute('href', 'sms:+14403056066');
+    await expect(page).toHaveURL(/\/organic-spray-tanning$/);
+    await notice.getByRole('button', { name: 'Close' }).click();
+    await expect(notice).toBeHidden();
+  });
+
+  test('header Book now opens the booking notice', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Header button is checked on desktop.');
     await page.goto('/');
-    const cta = page.locator('[data-cta-location="header"]');
-    await expect(cta).toHaveAttribute('href', /^https:\/\/samanthacamel\.glossgenius\.com\//);
-    await expect(cta).toHaveAttribute('target', '_blank');
-    await page.route('https://samanthacamel.glossgenius.com/**', (r) => r.fulfill({ body: 'GlossGenius' }));
-    const [popup] = await Promise.all([page.waitForEvent('popup'), cta.click()]);
-    await popup.waitForURL(/samanthacamel\.glossgenius\.com/);
+    await page.locator('[data-cta-location="header"]').click();
+    await expect(page.getByRole('dialog', { name: /Booking with Samantha/ })).toBeVisible();
     await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('no GlossGenius link for Samantha anywhere', async ({ page }) => {
+    for (const path of ['/', '/services', '/artists/samantha-camel', '/lashes', '/facials']) {
+      await page.goto(path);
+      await expect(page.locator('a[href*="samanthacamel"]'), path).toHaveCount(0);
+    }
+  });
+});
+
+test.describe('Booking notice on entry', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('opens once per visit and can be dismissed', async ({ page }) => {
+    await page.goto('/');
+    const notice = page.getByRole('dialog', { name: /Booking with Samantha/ });
+    await expect(notice).toBeVisible();
+    await expect(notice).toContainText('other artists');
+    await page.keyboard.press('Escape');
+    await expect(notice).toBeHidden();
+    await page.goto('/visit');
+    await page.waitForTimeout(1000);
+    await expect(notice).toBeHidden();
   });
 });
 

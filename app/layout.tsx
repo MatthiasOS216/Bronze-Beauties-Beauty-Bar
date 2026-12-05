@@ -6,6 +6,7 @@ import { business, siteUrl } from '@/content/business';
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { ActionBar } from '@/components/site/ActionBar';
+import { BookingNotice } from '@/components/site/BookingNotice';
 import { Analytics } from '@/components/site/Analytics';
 import { RevealObserver } from '@/components/site/RevealObserver';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <main id="main">{children}</main>
         <Footer />
         <ActionBar />
+        <BookingNotice phone={business.phone} />
         <JsonLd data={[businessSchema(), websiteSchema()]} />
         <RevealObserver />
         <Analytics />

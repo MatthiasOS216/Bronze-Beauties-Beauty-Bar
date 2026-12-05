@@ -159,24 +159,61 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         <h1 className="font-display text-headline font-medium tracking-[-0.02em]">
           Book with <em className="text-metal">{p.firstName}</em>
         </h1>
-        <p className="muted mt-6 max-w-xl text-lg">
-          {service ? `${service.name} with ${p.name}. ` : ''}
-          {p.firstName} manages her schedule on {platform}
-          {p.businessName ? ` as ${p.businessName}` : ''}. You’ll choose your exact service and time there, and get your
-          confirmation straight from {p.firstName}.
-        </p>
+        {p.booking.paused ? (
+          <>
+            <p className="muted mt-6 max-w-xl text-lg">
+              {service ? `${service.name} with ${p.name}. ` : ''}
+              {p.firstName} is moving to a new booking system that will make scheduling smoother and your visit even
+              better. While we finish setting it up, her online booking is paused, and we’re sorry for the
+              inconvenience. Please call or text{' '}
+              <a href={`tel:${business.phone.tel}`} className="link-underline whitespace-nowrap text-bone">
+                {business.phone.display}
+              </a>{' '}
+              to book with {p.firstName}. Our other artists’ online booking is open as usual.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={`sms:${business.phone.tel}`}
+                className="btn btn-primary text-base"
+                data-event="sms_click"
+                data-cta-location="book_handoff"
+                data-provider={p.slug}
+              >
+                Text {p.firstName}
+              </a>
+              <a
+                href={`tel:${business.phone.tel}`}
+                className="btn btn-ghost text-base"
+                data-event="phone_click"
+                data-cta-location="book_handoff"
+                data-provider={p.slug}
+              >
+                Call {business.phone.display}
+              </a>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="muted mt-6 max-w-xl text-lg">
+              {service ? `${service.name} with ${p.name}. ` : ''}
+              {p.firstName} manages her schedule on {platform}
+              {p.businessName ? ` as ${p.businessName}` : ''}. You’ll choose your exact service and time there, and get
+              your confirmation straight from {p.firstName}.
+            </p>
 
-        <BookingPopupLink
-          href={p.booking.url}
-          className="btn btn-primary mt-10 w-full text-base sm:w-auto"
-          data-event="booking_handoff"
-          data-provider={p.slug}
-          data-platform={p.booking.platform}
-          data-service={service?.slug ?? 'any'}
-        >
-          Continue to {p.firstName}’s booking page <ArrowUpRight />
-        </BookingPopupLink>
-        <p className="mt-3 text-xs text-taupe-300">Opens {platform} booking for {p.name} in a new tab.</p>
+            <BookingPopupLink
+              href={p.booking.url}
+              className="btn btn-primary mt-10 w-full text-base sm:w-auto"
+              data-event="booking_handoff"
+              data-provider={p.slug}
+              data-platform={p.booking.platform}
+              data-service={service?.slug ?? 'any'}
+            >
+              Continue to {p.firstName}’s booking page <ArrowUpRight />
+            </BookingPopupLink>
+            <p className="mt-3 text-xs text-taupe-300">Opens {platform} booking for {p.name} in a new tab.</p>
+          </>
+        )}
       </div>
 
       <aside className="border-t border-umber pt-8 md:col-span-5 md:border-l md:border-t-0 md:pl-10 md:pt-0" aria-label="Before you book">

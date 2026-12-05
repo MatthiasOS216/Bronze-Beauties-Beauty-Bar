@@ -8,7 +8,15 @@ export default defineConfig({
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  use: {
+    baseURL: `http://localhost:${PORT}`,
+    trace: 'retain-on-failure',
+    // Keep Samantha's booking notice from opening on entry; tests/booking.spec.ts checks it on its own.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: `http://localhost:${PORT}`, localStorage: [{ name: 'bb-booking-notice-seen', value: 'skip' }] }],
+    },
+  },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], launchOptions: { executablePath } } },
     { name: 'mobile', use: { ...devices['Pixel 7'], launchOptions: { executablePath } } },

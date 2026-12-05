@@ -31,7 +31,6 @@ export const routes = [
 export const serviceSlugs = ['organic-spray-tanning', 'lashes', 'facials', 'botox-fillers', 'waxing', 'nails', 'hair-braiding', 'teeth-whitening'];
 
 export const bookingTargets = [
-  { slug: 'samantha-camel', firstName: 'Samantha', host: 'samanthacamel.glossgenius.com' },
   { slug: 'jennifer-wiseman', firstName: 'Jennifer', host: 'jenniferwiseman1.glossgenius.com' },
   { slug: 'jazzmine-villegas', firstName: 'Jazzmine', host: 'backbarhq.com', utm: false },
   { slug: 'alanna-williams', firstName: 'Alanna', host: 'kkjaesthetics.glossgenius.com' },
