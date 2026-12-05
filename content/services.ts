@@ -149,7 +149,7 @@ export const services: Service[] = [
           { name: '2-week lash fill', price: 75, note: 'Requires at least 50% of your lashes remaining.' },
           { name: '3-week lash fill', price: 80, note: 'Requires at least 50% of your lashes remaining.' },
           { name: 'Lash removal', price: 25, addOn: true },
-          { name: 'Korean lash lift & tint', price: 65, note: 'A gentle, cysteamine-based lift from the root. Lasts 5–8 weeks.' },
+          { name: 'Korean lash lift & tint', price: 90, note: 'A gentle, cysteamine-based lift from the root. Lasts 5–8 weeks.' },
         ],
       },
       {
