@@ -16,7 +16,12 @@ export function BronzeBooking({ phone, phoneLabel }: { phone: string; phoneLabel
 
   useEffect(() => {
     const receive = (event: MessageEvent) => {
-      if (event.origin !== bookingOrigin || event.source !== frame.current?.contentWindow || event.data?.metona !== 'height') return;
+      if (event.origin !== bookingOrigin || event.source !== frame.current?.contentWindow) return;
+      if (event.data?.metona === 'booking-prep-open') {
+        requestAnimationFrame(() => shell.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        return;
+      }
+      if (event.data?.metona !== 'height') return;
       const next = event.data.height;
       if (typeof next !== 'number' || !Number.isFinite(next) || next < 1) return;
       setHeight(Math.max(200, Math.min(10000, Math.ceil(next))));
