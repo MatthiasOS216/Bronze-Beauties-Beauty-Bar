@@ -22,12 +22,13 @@ export function BookingPopupLink({ href, onClick, ...rest }: AnchorHTMLAttribute
       openBookingNotice();
       return;
     }
+    if (href.startsWith('/') && !href.startsWith('//')) return;
     const win = window.open(href, 'glossgenius_booking', 'width=600,height=400');
     if (win) {
       e.preventDefault();
       win.focus();
     }
   }
-  if (paused) return <a href={href} onClick={handleClick} {...rest} />;
+  if (paused || (href.startsWith('/') && !href.startsWith('//'))) return <a href={href} onClick={handleClick} {...rest} />;
   return <a href={href} target="_blank" rel="noopener" onClick={handleClick} {...rest} />;
 }

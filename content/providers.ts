@@ -1,8 +1,7 @@
 import { portraits, type Photo } from './images';
 import type { ServiceSlug } from './services';
-import { bookingNoticeHref } from './booking-notice';
 
-export type BookingPlatform = 'square' | 'glossgenius' | 'backbar' | 'phone';
+export type BookingPlatform = 'square' | 'glossgenius' | 'backbar' | 'phone' | 'metona';
 
 export type Provider = {
   slug: string;
@@ -20,7 +19,7 @@ export type Provider = {
    * paused: online booking is off for now. Her Book buttons open the booking notice
    * (components/site/BookingNotice.tsx) instead of a booking page.
    */
-  booking: { platform: BookingPlatform; url: string; note?: string; paused?: boolean };
+  booking: { platform: BookingPlatform; url: string; note?: string; paused?: boolean; embedUrl?: string };
   hoursNote?: string;
 };
 
@@ -29,6 +28,7 @@ export const platformLabel: Record<BookingPlatform, string> = {
   glossgenius: 'GlossGenius',
   backbar: 'BackBar',
   phone: 'call or text',
+  metona: 'Metona',
 };
 
 const utm = (url: string) =>
@@ -52,13 +52,11 @@ export const providers: Provider[] = [
       'Her approach is simple: clean, skin-friendly products paired with results-driven technique. Whether it’s a custom spray tan, a full set of lashes or a facial built around your skin that day, she wants you to leave confident, glowing and cared for.',
       'When she’s not in the studio, Samantha is at home with her husband and their five children.',
     ],
-    // Online booking paused 2026-12 while Samantha moves to a new booking system.
-    // Guests call or text the studio line until it's integrated.
     booking: {
-      platform: 'phone',
-      url: bookingNoticeHref,
-      paused: true,
-      note: 'Online booking is paused while Samantha moves to a new booking system. Call or text to book.',
+      platform: 'metona',
+      url: '/book?artist=samantha-camel&online=1',
+      embedUrl: 'https://metona.elvnverse.com/book/bronze-beauties-beauty-bar',
+      note: 'For services or dates not shown online, please call or text the studio.',
     },
   },
   {
