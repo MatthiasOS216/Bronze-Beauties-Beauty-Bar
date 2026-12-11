@@ -12,4 +12,4 @@ export const bookingNoticeHref = '/book?artist=samantha-camel';
 export const bookingNoticeEvent = 'bb:booking-notice';
 
 /** Set to false to stop the notice from opening on a guest's first page view. */
-export const showBookingNoticeOnEntry = true;
+export const showBookingNoticeOnEntry = false;
