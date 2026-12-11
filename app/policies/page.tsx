@@ -68,6 +68,7 @@ export default function PoliciesPage() {
       />
       <section className="chapter-light section-y">
         <div className="container-x">
+          <p className="mb-8 max-w-2xl text-taupe-600">For Samantha’s online appointments, the deposit and cancellation terms shown during checkout apply. Independent artists may have their own terms.</p>
           <ol className="grid gap-px bg-ink/10 md:grid-cols-2">
             {policies.map((p, i) => (
               <li key={p.title} className="bg-bone p-8 md:p-10" data-reveal>

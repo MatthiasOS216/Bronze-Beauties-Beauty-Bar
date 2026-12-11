@@ -7,6 +7,7 @@ import { fromLabel, getService, minPrice, services, type Service } from '@/conte
 import { bookHref } from '@/components/ui/BookLink';
 import { ArrowLeft, ArrowUpRight } from '@/components/ui/icons';
 import { BookingPopupLink } from '@/components/ui/BookingPopupLink';
+import { BronzeBooking } from '@/components/ui/BronzeBooking';
 
 export const metadata: Metadata = {
   title: 'Book an Appointment',
@@ -162,20 +163,10 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         {p.booking.embedUrl ? (
           <>
             <p className="muted mt-6 max-w-xl text-lg">
-              Choose an available service and time below and pay at your visit. Online booking is opening with limited dates and services. If you don’t see what you need, call or text the studio.
+              Pick a service and an open time, then pay your deposit here to confirm your appointment.
+              You can also buy a prepaid package or use a visit from one you already have.
             </p>
-            <iframe
-              title={`Book an appointment with ${p.firstName}`}
-              src={`${p.booking.embedUrl}?embed=1&appearance=inline&theme=dark&accent=%23c8aa78`}
-              allow="payment *"
-              className="mt-8 block h-[min(80vh,52rem)] min-h-[36rem] w-full border-0 bg-transparent"
-            />
-            <p className="mt-3 text-xs text-taupe-300">
-              <a className="link-underline" href={p.booking.embedUrl} target="_blank" rel="noopener noreferrer">
-                Open booking in a new tab
-              </a>
-              {' · '}Powered by <a className="link-underline" href="https://metona.elvnverse.com/">Metona</a>
-            </p>
+            <BronzeBooking phone={business.phone.tel} phoneLabel={business.phone.display} />
           </>
         ) : p.booking.paused ? (
           <>
@@ -247,8 +238,8 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         <h2 className="eyebrow mb-4">Good to know</h2>
         <ul className="grid gap-3 text-[0.97rem]">
           {p.booking.note && <li>{p.booking.note}</li>}
-          <li>Please give at least 48 hours’ notice to cancel or reschedule. Late cancellations are charged $30.</li>
-          <li>No-shows are charged the full service price.</li>
+          {p.booking.embedUrl ? <li>Review Samantha’s cancellation terms before you pay.</li> : <li>Please give at least 48 hours’ notice to cancel or reschedule. Late cancellations are charged $30.</li>}
+          {!p.booking.embedUrl && <li>No-shows are charged the full service price.</li>}
           <li>We’re an adults-only, child-free studio.</li>
         </ul>
         <p className="mt-5 text-sm">

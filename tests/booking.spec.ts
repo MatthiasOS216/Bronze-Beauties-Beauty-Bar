@@ -41,11 +41,17 @@ test.describe('Booking flow', () => {
     await expect(page.getByRole('link', { name: /Continue to Jazzmine/ })).toBeVisible();
   });
 
-  test('Samantha’s /book page asks guests to call or text', async ({ page }) => {
+
+  test("Samantha's booking is embedded on the salon website", async ({ page }) => {
+    await page.route('https://metona.elvnverse.com/book/bronze-beauties-beauty-bar?**', route =>
+      route.fulfill({ contentType: 'text/html', body: '<main><h1>Book a fixture service</h1></main>' }));
     await page.goto('/book?artist=samantha-camel');
-    await expect(page.getByRole('link', { name: /Continue to Samantha/ })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'Text Samantha' })).toHaveAttribute('href', 'sms:+14403056066');
-    await expect(page.locator('a[href*="glossgenius"]')).toHaveCount(0);
+    const frame = page.getByTitle('Book an appointment with Samantha');
+    await expect(frame).toHaveAttribute('src', /embed=1.*brand=bronze/);
+    await expect(page.frameLocator('iframe[title="Book an appointment with Samantha"]').getByRole('heading', { name: 'Book a fixture service' })).toBeVisible();
+    await expect(page).toHaveURL(/\/book\?artist=samantha-camel$/);
+    await expect(page.getByRole('link', { name: /open booking in a new tab/i })).toHaveCount(0);
+    await expect(page.getByText(/\$20 booking deposit/)).toBeVisible();
   });
 
   test('every service page Book CTA opens the right artist’s booking page in a new tab', async ({ page }) => {
@@ -63,31 +69,27 @@ test.describe('Booking flow', () => {
         await expect(cta).toHaveAttribute('target', '_blank');
         expect(new URL(href!).host, slug).toBe(expectedHost[slug]);
       } else {
-        // Samantha's services: online booking paused, the button opens the booking notice.
-        expect(href, slug).toBe('/book?artist=samantha-camel');
+        expect(href, slug).toBe('/book?artist=samantha-camel#onsite-booking');
       }
     }
   });
 
-  test('Samantha’s service Book button opens the booking notice', async ({ page }) => {
+
+  test("Samantha's service Book button opens the on-site booking section", async ({ page }) => {
     await page.goto('/organic-spray-tanning');
     await page.locator('[data-cta-location="service_hero"]').click();
-    const notice = page.getByRole('dialog', { name: /Booking with Samantha/ });
-    await expect(notice).toBeVisible();
-    await expect(notice.getByRole('link', { name: 'Text Samantha' })).toHaveAttribute('href', 'sms:+14403056066');
-    await expect(page).toHaveURL(/\/organic-spray-tanning$/);
-    await notice.getByRole('button', { name: 'Close' }).click();
-    await expect(notice).toBeHidden();
+    await expect(page).toHaveURL(/\/book\?artist=samantha-camel#onsite-booking$/);
+    await expect(page.getByTitle('Book an appointment with Samantha')).toBeVisible();
+    await expect(page.getByRole('dialog', { name: /Booking with Samantha/ })).toHaveCount(0);
   });
 
-  test('header Book now opens the booking notice', async ({ page, isMobile }) => {
+  test('header Book now opens the on-site booking section', async ({ page, isMobile }) => {
     test.skip(isMobile, 'Header button is checked on desktop.');
     await page.goto('/');
     await page.locator('[data-cta-location="header"]').click();
-    await expect(page.getByRole('dialog', { name: /Booking with Samantha/ })).toBeVisible();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/book\?artist=samantha-camel#onsite-booking$/);
+    await expect(page.getByTitle('Book an appointment with Samantha')).toBeVisible();
   });
-
   test('no GlossGenius link for Samantha anywhere', async ({ page }) => {
     for (const path of ['/', '/services', '/artists/samantha-camel', '/lashes', '/facials']) {
       await page.goto(path);
@@ -96,20 +98,9 @@ test.describe('Booking flow', () => {
   });
 });
 
-test.describe('Booking notice on entry', () => {
-  test.use({ storageState: { cookies: [], origins: [] } });
-
-  test('opens once per visit and can be dismissed', async ({ page }) => {
-    await page.goto('/');
-    const notice = page.getByRole('dialog', { name: /Booking with Samantha/ });
-    await expect(notice).toBeVisible();
-    await expect(notice).toContainText('other artists');
-    await page.keyboard.press('Escape');
-    await expect(notice).toBeHidden();
-    await page.goto('/visit');
-    await page.waitForTimeout(1000);
-    await expect(notice).toBeHidden();
-  });
+test('the old paused notice does not interrupt booking', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('dialog', { name: /Booking with Samantha/ })).toHaveCount(0);
 });
 
 test.describe('Mobile', () => {

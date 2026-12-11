@@ -3,6 +3,7 @@ import { Bodoni_Moda, Manrope } from 'next/font/google';
 import './globals.css';
 
 import { business, siteUrl } from '@/content/business';
+import { providers } from '@/content/providers';
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { ActionBar } from '@/components/site/ActionBar';
@@ -65,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <main id="main">{children}</main>
         <Footer />
         <ActionBar />
-        <BookingNotice phone={business.phone} />
+        {providers.some((artist) => artist.booking.paused) && <BookingNotice phone={business.phone} />}
         <JsonLd data={[businessSchema(), websiteSchema()]} />
         <RevealObserver />
         <Analytics />
