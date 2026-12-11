@@ -162,7 +162,7 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         {p.booking.embedUrl ? (
           <>
             <p className="muted mt-6 max-w-xl text-lg">
-              Choose an available service and time below. If you don’t see what you need, call or text the studio.
+              Choose an available service and time below and pay at your visit. Online booking is opening with limited dates and services. If you don’t see what you need, call or text the studio.
             </p>
             <iframe
               title={`Book an appointment with ${p.firstName}`}
