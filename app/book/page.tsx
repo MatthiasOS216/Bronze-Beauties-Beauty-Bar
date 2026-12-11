@@ -159,7 +159,25 @@ function Handoff({ provider: p, service }: { provider: Provider; service?: Servi
         <h1 className="font-display text-headline font-medium tracking-[-0.02em]">
           Book with <em className="text-metal">{p.firstName}</em>
         </h1>
-        {p.booking.paused ? (
+        {p.booking.embedUrl ? (
+          <>
+            <p className="muted mt-6 max-w-xl text-lg">
+              Choose an available service and time below. If you don’t see what you need, call or text the studio.
+            </p>
+            <iframe
+              title={`Book an appointment with ${p.firstName}`}
+              src={`${p.booking.embedUrl}?embed=1&appearance=inline&theme=dark&accent=%23c8aa78`}
+              allow="payment *"
+              className="mt-8 block h-[min(80vh,52rem)] min-h-[36rem] w-full border-0 bg-transparent"
+            />
+            <p className="mt-3 text-xs text-taupe-300">
+              <a className="link-underline" href={p.booking.embedUrl} target="_blank" rel="noopener noreferrer">
+                Open booking in a new tab
+              </a>
+              {' · '}Powered by <a className="link-underline" href="https://metona.elvnverse.com/">Metona</a>
+            </p>
+          </>
+        ) : p.booking.paused ? (
           <>
             <p className="muted mt-6 max-w-xl text-lg">
               {service ? `${service.name} with ${p.name}. ` : ''}
