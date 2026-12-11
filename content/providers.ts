@@ -1,5 +1,6 @@
 import { portraits, type Photo } from './images';
 import type { ServiceSlug } from './services';
+import { bookingNoticeHref } from './booking-notice';
 
 export type BookingPlatform = 'square' | 'glossgenius' | 'backbar' | 'phone' | 'metona';
 
@@ -53,10 +54,10 @@ export const providers: Provider[] = [
       'When she’s not in the studio, Samantha is at home with her husband and their five children.',
     ],
     booking: {
-      platform: 'metona',
-      url: '/book?artist=samantha-camel&online=1',
-      embedUrl: 'https://metona.elvnverse.com/book/bronze-beauties-beauty-bar',
-      note: 'For services or dates not shown online, please call or text the studio.',
+      platform: 'phone',
+      url: bookingNoticeHref,
+      paused: true,
+      note: 'Online booking is paused while Samantha moves to a new booking system. Call or text to book.',
     },
   },
   {
