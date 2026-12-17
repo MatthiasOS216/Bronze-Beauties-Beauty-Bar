@@ -14,14 +14,14 @@ export function SectionHeading({
   lede,
   className = '',
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: React.ReactNode;
   lede?: React.ReactNode;
   className?: string;
 }) {
   return (
     <div className={`max-w-3xl ${className}`} data-reveal>
-      <p className="eyebrow mb-4">{eyebrow}</p>
+      {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
       <h2 className="font-display text-headline font-medium tracking-[-0.02em]">{title}</h2>
       {lede && <p className="muted mt-5 max-w-2xl text-lg">{lede}</p>}
     </div>
@@ -49,13 +49,10 @@ export function ArtistPlates({ list = providers, headingLevel = 'h3' }: { list?:
             <H className="mt-2 font-display text-3xl font-medium">{p.name}</H>
           </Link>
           <p className="muted mt-3 text-[0.97rem]">{p.summary}</p>
-          <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${p.firstName}'s specialties`}>
-            {p.specialties.slice(0, 3).map((s) => (
-              <li key={s} className="rounded-full border border-current/20 px-3 py-1 text-xs opacity-80">
-                {s}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-sm text-taupe-300">
+            <span className="sr-only">{p.firstName}&apos;s specialties: </span>
+            {p.specialties.slice(0, 3).join(', ')}
+          </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
             <BookLink artist={p.slug} location="artist_plate" variant="ghost" className="min-h-11 py-2 text-sm">
               Book with {p.firstName}
@@ -242,19 +239,9 @@ export function VisitStrip() {
 export function FinalCta({ service, artist, title }: { service?: string; artist?: string; title?: React.ReactNode }) {
   return (
     <section className="chapter-dark grain relative overflow-hidden section-y text-center">
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/2 size-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-50 blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgb(176 122 62 / 0.5), transparent 60%)' }}
-        aria-hidden="true"
-      />
       <div className="container-x relative" data-reveal>
-        <p className="eyebrow mb-6">Your glow is one appointment away</p>
         <h2 className="mx-auto max-w-4xl font-display text-display font-medium tracking-[-0.03em]">
-          {title ?? (
-            <>
-              Ready to <em className="text-metal">glow</em>?
-            </>
-          )}
+          {title ?? 'Book your next appointment'}
         </h2>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <BookLink service={service} artist={artist} location="final_cta" />

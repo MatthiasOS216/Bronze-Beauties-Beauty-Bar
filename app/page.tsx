@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { business } from '@/content/business';
 import { lashWork, nailWork, photos } from '@/content/images';
 import { reviews } from '@/content/reviews';
-import { HeroVisual } from '@/components/three/HeroVisual';
 import { ServiceIndex } from '@/components/sections/ServiceIndex';
 import { ArtistPlates, FinalCta, Gallery, ReviewBlock, SectionHeading, VisitStrip } from '@/components/sections/blocks';
 import { BookLink } from '@/components/ui/BookLink';
@@ -15,64 +14,46 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-const pillars = [
-  {
-    title: 'Clean, skin-first',
-    body: 'Organic, skin-loving formulas and treatments chosen to leave your skin healthier than we found it.',
-  },
-  {
-    title: 'Custom, every time',
-    body: 'Your tan, your lashes, your facial: each one is tailored to your skin, your shape and your plans.',
-  },
-  {
-    title: 'Every shade of glow',
-    body: 'Bronze isn’t one color. We create natural, never-orange results for every skin tone.',
-  },
-];
-
-const work = [nailWork[0], lashWork[0], photos.sprayTanSalon, nailWork[17], photos.facial, lashWork[2], nailWork[5], photos.teeth2];
+const work = [nailWork[0], lashWork[0], photos.sprayTanResults, nailWork[17], photos.facial, lashWork[2], nailWork[5], photos.teeth2];
 
 export default function Home() {
   return (
     <>
       {/* 1 · Hero */}
-      <section className="chapter-dark grain relative flex min-h-[640px] items-center overflow-hidden pb-20 pt-32 md:min-h-[min(100svh,960px)] md:pb-28">
-        <HeroVisual />
-        <div
-          className="pointer-events-none absolute inset-0 md:hidden"
-          style={{ background: 'linear-gradient(180deg, rgb(14 11 9 / 0) 18%, rgb(14 11 9 / 0.72) 42%, rgb(14 11 9 / 0.55) 100%)' }}
-          aria-hidden="true"
-        />
-        <div className="container-x relative z-10">
-          <p className="eyebrow mb-6">
-            <span className="mist-line" style={{ ['--d' as string]: '0ms' }}>
-              Bronze Beauties Beauty Bar · Elyria, Ohio
-            </span>
-          </p>
-          <h1 className="font-display text-display font-medium tracking-[-0.035em]">
-            <span className="mist-line" style={{ ['--d' as string]: '120ms' }}>
-              Glow Bold.
-            </span>
-            <span className="mist-line" style={{ ['--d' as string]: '320ms' }}>
-              <em className="text-metal pr-[0.06em]">Bronze</em> Beautiful.
-            </span>
-          </h1>
-          <p className="mist-line muted mt-7 max-w-xl text-lg md:text-xl" style={{ ['--d' as string]: '560ms' }}>
-            Organic spray tans, lashes, skincare, Botox, waxing, nails and braids by Northeast Ohio artists who make you feel as good as
-            you look.
-          </p>
-          <div className="mist-line mt-10 flex flex-wrap gap-3" style={{ ['--d' as string]: '720ms' }}>
-            <BookLink location="hero">Book an appointment</BookLink>
-            <Link href="/services" className="btn btn-ghost">
-              Explore services
-            </Link>
+      <section className="chapter-dark relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+        <div className="container-x grid items-center gap-12 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <h1 className="font-display text-headline font-medium tracking-[-0.03em] md:text-[clamp(3rem,5.4vw,5.25rem)] md:leading-[1.02]">
+              Organic spray tans and beauty services in <em className="text-metal pr-[0.06em]">Elyria</em>.
+            </h1>
+            <p className="muted mt-7 max-w-xl text-lg md:text-xl">
+              Custom airbrush tans by Samantha, plus lashes, facials, Botox, waxing, nails and braids from five local specialists. By
+              appointment only.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <BookLink location="hero">Book an appointment</BookLink>
+              <Link href="/services" className="btn btn-ghost">
+                Explore services
+              </Link>
+            </div>
+            <p className="mt-12 text-sm text-taupe-300">
+              {business.address.street} {business.address.city}, {business.address.region} ·{' '}
+              <a href={`tel:${business.phone.tel}`} className="hover:text-champagne" data-event="phone_click" data-cta-location="hero">
+                {business.phone.display}
+              </a>
+            </p>
           </div>
-          <p className="mist-line mt-12 text-sm text-taupe-300" style={{ ['--d' as string]: '880ms' }}>
-            {business.address.street} {business.address.city}, {business.address.region} ·{' '}
-            <a href={`tel:${business.phone.tel}`} className="hover:text-champagne" data-event="phone_click" data-cta-location="hero">
-              {business.phone.display}
-            </a>
-          </p>
+          <div className="relative aspect-[4/5] overflow-hidden md:col-span-5">
+            <Image
+              src={photos.sprayTanSalon.src}
+              alt={photos.sprayTanSalon.alt}
+              fill
+              priority
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="photo object-cover"
+              placeholder="blur"
+            />
+          </div>
         </div>
       </section>
 
@@ -84,10 +65,10 @@ export default function Home() {
               eyebrow="What we do best"
               title={
                 <span id="services-heading">
-                  Signature <em>services</em>
+                  Signature services
                 </span>
               }
-              lede="Eight ways to glow, each led by a specialist. Choose a service to see the full menu, prices and who performs it."
+              lede="Eight services, each led by a specialist. Choose a service to see the full menu, prices and who performs it."
             />
             <Link href="/services" className="link-underline inline-flex items-center gap-2 font-semibold">
               All services <ArrowRight />
@@ -100,25 +81,27 @@ export default function Home() {
       {/* 3 · Philosophy + Artists */}
       <section className="chapter-dark grain section-y relative overflow-hidden" aria-labelledby="artists-heading">
         <div className="container-x">
-          <p className="max-w-5xl font-display text-[clamp(2rem,5.2vw,4.75rem)] font-normal leading-[1.06] tracking-[-0.02em]" data-reveal>
-            What began in {business.founded} as one woman and a mobile airbrush is now a beauty bar built on a simple idea:{' '}
-            <em className="text-metal">when you glow, you show up differently.</em>
-          </p>
-          <ul className="mt-16 grid gap-10 border-t border-umber pt-10 md:grid-cols-3">
-            {pillars.map((p, i) => (
-              <li key={p.title} data-reveal style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}>
-                <h3 className="font-display text-2xl">{p.title}</h3>
-                <p className="muted mt-3">{p.body}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="grid gap-10 md:grid-cols-12" data-reveal>
+            <h2 className="font-display text-headline font-medium tracking-[-0.02em] md:col-span-5">
+              Started in {business.founded} with one mobile airbrush
+            </h2>
+            <div className="muted max-w-2xl space-y-5 text-lg md:col-span-7">
+              <p>
+                Samantha began Bronze Beauties as a mobile spray-tan business, driving to clients across Lorain County. Today the studio on
+                East Broad Street is home to five specialists, and every spray tan is still applied by hand.
+              </p>
+              <p>
+                Each tan uses an organic-based solution and is matched to your skin tone and the depth you want, from a light warmth to a deep
+                bronze. You get a natural color that never turns orange.
+              </p>
+            </div>
+          </div>
 
           <div className="mt-28 mb-14 flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
-              eyebrow="Meet the artists"
               title={
                 <span id="artists-heading">
-                  The artists behind <em>the glow</em>
+                  Meet the artists
                 </span>
               }
               lede="Every artist at Bronze Beauties is a specialist in her lane. Choose who you’d like to see, then book directly with her."
@@ -133,10 +116,9 @@ export default function Home() {
         <div className="container-x">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
-              eyebrow="The work"
               title={
                 <span id="work-heading">
-                  Real clients. <em>Real results.</em>
+                  Recent work from the studio
                 </span>
               }
               lede="Every photo here is work from our studio: sets, lashes, tans and smiles."
@@ -185,10 +167,9 @@ export default function Home() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <SectionHeading
-              eyebrow="Spray tan guide"
               title={
                 <span id="guide-heading">
-                  Your glow, <em>step by step</em>
+                  Spray tan prep and aftercare
                 </span>
               }
               lede="The difference between a good tan and a great one happens before and after your appointment."
@@ -218,7 +199,7 @@ export default function Home() {
       </section>
 
       <VisitStrip />
-      <FinalCta />
+      <FinalCta service="organic-spray-tanning" title="Book your spray tan before the weekend" />
     </>
   );
 }
