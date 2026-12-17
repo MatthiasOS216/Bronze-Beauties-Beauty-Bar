@@ -5,7 +5,6 @@ import { business } from '@/content/business';
 import { lashWork, nailWork, photos } from '@/content/images';
 import { reviews } from '@/content/reviews';
 import { HeroVisual } from '@/components/three/HeroVisual';
-import { ServiceIndex } from '@/components/sections/ServiceIndex';
 import { ArtistPlates, FinalCta, Gallery, ReviewBlock, SectionHeading, VisitStrip } from '@/components/sections/blocks';
 import { BookLink } from '@/components/ui/BookLink';
 import { ArrowRight, ArrowUpRight } from '@/components/ui/icons';
@@ -73,27 +72,6 @@ export default function Home() {
               {business.phone.display}
             </a>
           </p>
-        </div>
-      </section>
-
-      {/* 2 · Signature services */}
-      <section className="chapter-light section-y" aria-labelledby="services-heading">
-        <div className="container-x">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
-            <SectionHeading
-              eyebrow="What we do best"
-              title={
-                <span id="services-heading">
-                  Signature <em>services</em>
-                </span>
-              }
-              lede="Eight ways to glow, each led by a specialist. Choose a service to see the full menu, prices and who performs it."
-            />
-            <Link href="/services" className="link-underline inline-flex items-center gap-2 font-semibold">
-              All services <ArrowRight />
-            </Link>
-          </div>
-          <ServiceIndex />
         </div>
       </section>
 
