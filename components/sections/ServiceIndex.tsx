@@ -14,10 +14,13 @@ export function ServiceIndex({ headingLevel = 'h3' }: { headingLevel?: 'h2' | 'h
           <li key={s.slug} data-reveal style={{ ['--reveal-delay' as string]: `${i * 60}ms` }}>
             <Link
               href={`/${s.slug}`}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 border-b border-ink/15 py-7 transition-colors hover:bg-ink/[0.03] md:grid-cols-[1fr_auto_auto] md:py-9"
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 border-b border-ink/15 py-7 transition-colors hover:bg-ink/[0.03] md:grid-cols-[3.5rem_1fr_auto_auto] md:py-9"
               data-preview={s.hero.src.src}
               data-preview-alt={s.hero.alt}
             >
+              <span className="hidden font-display text-lg italic text-bronze-700 md:block">
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <span>
                 <H className="font-display text-title font-medium tracking-[-0.01em] transition-transform duration-500 ease-[var(--ease-glow)] group-hover:translate-x-2">
                   {s.name}

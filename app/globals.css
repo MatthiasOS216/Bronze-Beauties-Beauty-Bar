@@ -295,10 +295,18 @@
 /* Scroll reveals: content is visible by default; JS opts elements into the effect. */
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transition: opacity 0.4s ease-out;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition:
+    opacity 1.1s var(--ease-glow),
+    transform 1.1s var(--ease-glow),
+    filter 1.1s var(--ease-glow);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal-ready [data-reveal].is-in {
   opacity: 1;
+  transform: none;
+  filter: none;
 }
 
 /* Hero headline: mist resolving into type */
