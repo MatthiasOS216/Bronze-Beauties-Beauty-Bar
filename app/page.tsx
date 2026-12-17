@@ -80,7 +80,7 @@ export default function Home() {
         <div className="container-x">
           <p className="max-w-5xl font-display text-[clamp(2rem,5.2vw,4.75rem)] font-normal leading-[1.06] tracking-[-0.02em]" data-reveal>
             What began in {business.founded} as one woman and a mobile airbrush is now a beauty bar built on a simple idea:{' '}
-            <em className="text-metal">when you glow, you show up differently.</em>
+            when you glow, you show up differently.
           </p>
           <ul className="mt-16 grid gap-10 border-t border-umber pt-10 md:grid-cols-3">
             {pillars.map((p, i) => (
@@ -93,10 +93,9 @@ export default function Home() {
 
           <div className="mt-28 mb-14 flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
-              eyebrow="Meet the artists"
               title={
                 <span id="artists-heading">
-                  The artists behind <em>the glow</em>
+                  Meet the artists
                 </span>
               }
               lede="Every artist at Bronze Beauties is a specialist in her lane. Choose who you’d like to see, then book directly with her."
@@ -111,10 +110,9 @@ export default function Home() {
         <div className="container-x">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <SectionHeading
-              eyebrow="The work"
               title={
                 <span id="work-heading">
-                  Real clients. <em>Real results.</em>
+                  Recent work from the studio
                 </span>
               }
               lede="Every photo here is work from our studio: sets, lashes, tans and smiles."
@@ -163,10 +161,9 @@ export default function Home() {
           </div>
           <div className="md:col-span-6 md:col-start-7">
             <SectionHeading
-              eyebrow="Spray tan guide"
               title={
                 <span id="guide-heading">
-                  Your glow, <em>step by step</em>
+                  Spray tan prep and aftercare
                 </span>
               }
               lede="The difference between a good tan and a great one happens before and after your appointment."
